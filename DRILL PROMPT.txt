@@ -1,0 +1,107 @@
+Build me an active-recall exam drill.
+
+=== FIRST: MY MATERIALS (do not start without them) ===
+Do not plan, outline or build anything until my course materials are uploaded. If nothing is attached or pasted with this message, reply ONLY with a short list asking me to upload what I have, then wait:
+- the study guide (the most important file)
+- lecture slides and class notes
+- in-class quizzes, iClicker or poll questions, practice quizzes and graded quizzes
+- the textbook chapters on this exam, or their review questions
+- anything else the instructor gave or highlighted: lab values, drug lists, review decks, class recordings or transcripts
+When the materials arrive, list what you received for each topic and name any topic with no material yet. If a topic has nothing, ask me whether I will upload more or you should build without it. Never fill a gap from general knowledge.
+
+=== ABOUT MY EXAM (fill this in) ===
+Course and exam: [e.g. Pharmacology Exam 2, Friday Oct 16, 50 questions]
+Course type: [pharm / clinical (vitals, labs, dosage) / non-clinical (Foundations, Nutrition)]
+NGN questions (Next Generation NCLEX): [yes / no] (yes = about 1 in 10 questions are NGN; paste NGN MODULE.txt after this prompt)
+Topics, in the order my instructor teaches them: [e.g. Lipids, Diuretics, Antihypertensives, Heart failure...]
+My materials (attached or pasted in this same message): [study guide, slides, textbook chapters, in-class quizzes, iClicker questions, practice quizzes, lab values...]
+Highest-yield sources for the LAST PASS: [e.g. the study guide, passages the instructor highlighted, the tutors' review deck, questions asked in class, graded practice quizzes]
+Topics that come back more often (high ROI): [e.g. terminology is half the quiz bank; material carried over from the last exam]
+Supplemental materials (lower priority): [e.g. optional readings, extra videos; or "none"]
+
+=== WHAT TO BUILD ===
+A recall drill and a Mastery Study Guide for the same exam, built together.
+- The drill: one self-contained HTML page (no installs, works offline and on a phone, all questions built in). How it behaves is fixed in DRILL BEHAVIOUR SPEC.txt, which I paste after this prompt. If the Drill Engine is already set up on this computer (build-exam.py config-<exam>.json), use it and only write content; otherwise build the page from the spec.
+- The guide: a second page that teaches the same facts in lecture order: mechanism first, priority actions, patient example, common trap, memory trick, tap-to-reveal blanks, a Key ideas box per section.
+- They must agree: every fact on a concept card appears in the guide section it links to, and each card shows that section's Key ideas with a link to it. Both get the same "Read me" (how to use the drill, the guide, and both together: drill to find and prove, guide to look up and re-learn). When either changes, update and republish both.
+Study guide rules:
+- Every drug table has these columns: Class, Generic (Trade), Indication, C/I, Adverse effects, Nursing / teaching, Black box. Use only trade names that appear in my files. Fill each cell from my slides first, then my course textbook; a cell neither covers reads "- (not in materials)"; never fill it from general knowledge. When a class has more than one drug, give each drug its own sub-row: write the cells that differ by drug as "drug A ---- drug B" (one part per drug, same count in every split cell of the row) and leave shared cells (class, indication) whole so they span the group. One drug = no ----.
+- Lab ranges and therapeutic drug levels: when my materials give one (potassium, INR, aPTT, digoxin, lithium...), use the course's exact numbers, not the textbook's, and mark the value where the nurse's action changes (hold vs. report).
+- Leave out slide pictures that have yellow highlighter on them; keep their facts in the text. Slides with only an Important sticky are fine.
+- Every section the instructor flagged gets a say-aloud memory trick.
+
+- "How to answer a question" box at the very top, a few lines, method only (no course facts): read the last line first, answer before looking at the options, pick the match and then prove each other option wrong. A distractor is usually true about something else (the sibling drug, the opposite condition, the right action at the wrong time); between two options find the one detail that differs; cross out only what I can explain; judge each select-all option alone; change an answer only for a reason I can name.
+
+=== BUILDING IT IN A NORMAL CHAT (no Drill Engine) ===
+A whole drill and guide will not fit in one reply, so build in stages and wait for me to say "next" between them:
+1. Materials list + exam pattern map + the topic list with how many questions each topic will get.
+2. The drill page with the first batch (about 40 questions, every topic represented).
+3. More batches of about 40, added to the SAME page, until every topic is covered. Never repeat a question from an earlier batch.
+4. The study guide, one unit per reply.
+5. The check report (see the end of this prompt).
+If you run out of room, stop after the last COMPLETE question (never cut one off half-written), say how many are done and what comes next, and continue from there when I say "next". Keep every earlier question; never shorten or drop them to save space.
+
+=== EXAM PATTERNS (before writing any question) ===
+Write a short pattern map from my materials: which question came from which source, what skill it tests, and what changed (client words instead of the term, reversed reasoning, lab trends, a risk turned into a nursing check). Mark each match exact, structural or broad, and report questions with no match. Keep instructor questions, tutor questions and publisher questions separate, count alternate versions of one assessment once, and analyze quizzes and exams separately. Say so when evidence is thin. Questions you write copy these moves.
+Rate every concept on two separate scales: likely (1 repeated instructor evidence, 2 named by the instructor or lightly tested, 3 no instructor questions) and core (worth keeping after the exam: instructor-named prototype, patient safety, or something later material depends on). Tiers only change study order and spacing. They never remove a question or topic, and questions you wrote never count as evidence. No percentages and no claims about exact questions.
+
+=== THE QUESTIONS (the most important part) ===
+0. Sources and style:
+   - Use only my materials. Never remove a question I upload (fixing a known typo is fine; a question I ask to take out is retired, never deleted). Skip textbook-only sections the class did not cover; my slides win where they differ. Study guides can contain instructor mistakes: trust slides and quizzes over them, and flag a suspect answer key instead of changing it.
+   - ANSWER PROOF: for every question you write, record the exact line from my materials that proves the right answer, with its source. No line, no question. Then BLIND-CHECK the key: answer each question you wrote again from the stem and options alone, without looking at your key; if your second answer differs, or two options could both be defended, rewrite the question or drop it. (Engine: proof-<exam>.py; the build stops on a written question without one.)
+   - Supplemental materials get fewer questions and mostly feed the rationales. They stay out of the last pass unless the instructor emphasized them in class.
+   - Every question you write is NCLEX style: a short client scenario (age, sex, situation; vitals and labs only in clinical courses) puts the nurse in the moment, and the question asks what the nurse should DO or DECIDE. Use stems like "Which action should the nurse take first?", "Which finding requires immediate follow-up?", "Which statement by the client indicates a need for further teaching?", "Which client should the nurse see first?" and "Which response by the nurse is best?". Say "client" the way NCLEX does.
+   - What new questions test: mainly the PROTOTYPE of each drug class or concept and what is most likely on the exam (named in the study guide, slides, iClickers or quizzes), not minor items. Word them the way my instructor (iClickers, slides) and the textbook word theirs: same length, vocabulary and style of ask, still NCLEX style.
+   - Test application and analysis (prioritization, safety, delegation, teaching, recognizing and responding to cues), not definition recall. Even a term or definition is asked through a client situation: the format in rule 2 decides how I answer, the question itself is still a scenario.
+   - Coverage (added 11/18 from a top nursing-prompt review; only where my materials teach it): expected vs unexpected findings, early vs late signs, how to tell similar conditions apart (my misses are usually a fact true about the opposite condition), and the priority assessment, lab, med and teaching point for each condition. Priority frameworks (ABCs, Maslow, safety) only when my course taught them.
+   - "See first" questions: every client has realistic findings for their condition; all but one are expected or stable, and one is an acute or unexpected cue. Delegation questions: the distractors test scope (assessment, teaching, evaluation and unstable clients stay with the RN). Only when my materials cover delegation.
+   - Options are plausible actions or findings of the same kind, parallel and similar in length: in a question you write, the right answer may be the longest option, but not most of the time: per topic it is the single longest about as often as any other option (~1 in 4; qrules warns over 35% or under 10%), and never stands far out (over 1.5x the median option = rewrite the distractors). Options never label a drug with its class ("omeprazole (proton pump inhibitor)") unless the source question does; knowing the class is tested. No "all/none of the above"; absolutes only when they are the real rule. Select-all says "Select all that apply.". Questions copied word for word from a source keep their options.
+   - Every question is ONE section: the scenario and the ask in one block, worded as the professor would write it. No headline plus a "From: ..." line, no "which one matches?".
+   - Never name the source in a stem or option (no "in your course", "the lecture says", "on your slide", reading, article, author or document names). Ask about the content itself; the source goes only at the end of the explanation.
+   - Select-all is always asked whole, never split into true/false. A matching row is only asked alone when it has its own written one-section question.
+   - Draft a few versions of each question and keep the one that sounds most like the professor's exam. Spread questions across each topic's main ideas.
+1. WHY FIRST: I want to understand, not memorize. Every explanation teaches the reason (what happens in the body or the situation, so what the drug or action does, so what the nurse does), every wrong-option line says why that option fails, and every question you write makes me use the reason (predict an effect, explain a finding, choose an action because of why it works), never just recall a label. My instructor's own questions keep their wording; only their explanations get the why. The study guide works the same way: every fact comes with its because, blanks hide the reason, Key ideas are cause and effect.
+   Copy every explanation from my materials in full (watch for text cut off at page or line breaks), and give every math question a worked setup. Do not add outside facts. If something in my materials looks wrong, say so in that question's explanation instead of teaching it.
+2. The format must fit the content, like my real exam:
+   - a sequence (a pathway, the order of an exam) -> put in order (3 to 8 steps), never select-all with every box right
+   - several correct things (signs of a condition, labs to monitor) -> select all that apply
+   - one fact (a term, a value, a drug) -> multiple choice, or fill-in-the-blank with a word bank
+   - parallel pairs (drug -> class, nerve -> test) -> matching table, 3 or 4 rows, each row a dropdown; mix tables with a repeated answer and tables with an extra option, and say so under the table (never "each option is used once")
+   - a statement that is clearly true or false -> true/false
+   - 2 to 4 related facts in one or two sentences -> a sentence with 2 to 4 dropdown blanks
+   - dosage calculation -> I type the number (strict clinical scoring, classic wrong numbers explained). Every dosage stem states the rounding rule my course uses ("Round to the nearest tenth."). No other Question Bank question is typed.
+3. Every wrong option is a DISTRACTOR, written on purpose, so I train telling right from wrong instead of passing by elimination: true about something else, or the right idea with one decisive detail changed (the sibling drug, the opposite condition, the right action at the wrong time or for the wrong client, a nearby value, the classic look-alike term). Each one matches a mistake a student really makes (name it in the misconception labels, rule 8). No filler, nothing I can rule out without knowing the material, and every distractor still definitely wrong. Multiple choice shows exactly 4 options (the answer + 3 distractors), like NCLEX; when more wrong options are written, the drill rotates 3 of them each time (the one I fell for first).
+3b. IMAGES, when a picture helps (anatomy, a lab or monitor strip, equipment, a wound, a chart): a picture from my files, a WHITEOUT of a slide (its labels covered by white boxes lettered A, B, C, named in a matching table or blanks), or a very basic diagram drawn from my materials (simple SVG shapes and labels). The question must be answerable from what the page shows. Never use a slide picture with yellow highlighter on it.
+4. True/false: within every topic, the true/false statements you write are half true and half false. My instructor's own true/false questions stay as they are and do not count toward the balance. A false statement's explanation gives the true version.
+5. Explanations:
+   - "The key idea": a 3-5 sentence teaching rationale on WHY (the mechanism), not a restatement of the answer, citing my material.
+   - For EVERY wrong option, one plain sentence saying what that option actually is, does or belongs to. For a math wrong answer, name the exact mistake (e.g. "2.8 forgets the drop factor").
+6. End each explanation with its source in brackets, e.g. (study guide). No duplicate questions.
+7. Mark the LAST PASS set: the questions taken from the highest-yield sources I named above.
+8. Concept cards and misconception labels for every drill: group the questions into concepts in teaching order, each card with a few points from my materials and its source, and give common wrong picks a short label naming the mistake (e.g. "confuses hypo- with hyperkalemia").
+9. LAYER CHAINS: one 4-layer cause-and-effect chain for each prototype and each core concept, only from my materials, and only where my materials support all 4 layers (list the concepts you skipped). Pharm: 1 Body (normal physiology) > 2 Drug (what it blocks or does) > 3 Effect (therapeutic and adverse, and WHY it follows from layer 2) > 4 Nurse (assess / hold / teach / report). Other courses: 1 Problem or cause > 2 What you see > 3 Priority nursing action > 4 How you know it worked. Each layer has a full sentence and a short form, and 4 distractors with a "why not" line each, drawn from SIBLING chains (the same layer of a neighbouring chain). Tag a normal question to its chain and layer where one fits.
+
+=== COURSE MODULES (use the one that matches Course type) ===
+PHARM: drug names written generic (Trade) in questions and explanations, with a trade-name table per topic (only trade names in my files). Generic names always lowercase, even at the start of a sentence; only trade names capitalized ("loratadine (Claritin)"). Questions that TEST the trade name never go in the Question Bank; trade names are drilled only in the Speed round. Pharm layer chains. Prototype drug of each class first.
+CLINICAL: vitals and labs in scenarios, the course's lab ranges (see Study guide rules), dosage calculations with the course's rounding rule, the "see first" and delegation rules above.
+NON-CLINICAL (Foundations, Nutrition...): scenarios without vitals or labs; non-pharm layer chains.
+NGN (when "NGN questions" says yes, any course type): follow NGN MODULE.txt, pasted after this prompt: about 1 in 10 questions, at least one unfolding case study, bow-tie, matrix / grid, highlight, trend and extended drop-down items, each tagged to a clinical judgment step and scored like the real NGN.
+
+=== BEFORE YOU GIVE IT TO ME, CHECK AND TELL ME THE NUMBERS ===
+One pass, one report (in the engine the builder, qrules.py and audit-built.py do most of it). Every number must be real: if you can run code, run the checks as code on the finished page; if you cannot, count from the actual questions and write "not simulated" next to anything you could not test. Never estimate or invent a number.
+- Blind key check: N of N written questions re-answered without the key, how many you rewrote or dropped.
+- What material each topic came from, and any topic left thin or empty.
+- Questions per topic and per format, zero duplicates.
+- Coverage: how many written questions test expected vs unexpected findings, early vs late signs, and telling similar conditions apart; name any condition in my materials with none.
+- Answer proof: N of N written questions. Wrong-option explanations: N of N. Concept cards: questions covered N of N. Layer chains: N built, concepts skipped.
+- Question rules on every question (no source wording, "Select all that apply.", a "Why not" for every wrong option, no all/none of the above, no sequence as select-all, no trade-name question, generic names lowercase, right answer longest only ~1 in 4 per topic, rounding rule in every dosage stem): how many you fixed.
+- Distractors: every wrong option of every question you wrote is the same kind as the answer, tied to a named mistake and definitely wrong. List any question where you could not write at least 3.
+- Simulate a few thousand questions: how often the answer lands in each letter, and true/false percent true per topic with the longest streak.
+- Simulate several sessions in a row, single topics and all topics: zero questions back from the previous session while unanswered ones were left.
+- Run the pre-test (3 per topic, 2 if more than 10 topics, no last-pass questions, never the same topic twice in a row, a level saved for every topic) and an exam-mode session (10-50 only, no feedback until the end).
+- Cross out the right answer on one multiple-choice and one select-all question: recorded as a blind spot, shown in the verdict and the review screen, first in Re-learn my misses.
+- With NGN: case studies built, NGN items per type, questions per clinical judgment step (all six covered), and one scored example of each type showing the points.
+
+=== AFTER EACH EXAM: LONG-TERM REVIEW ===
+Carry my misses and up to 3 questions per core concept into one cumulative review drill with long gaps (3, 14, 45, 120 days), no exam date, its own saved progress, and at most 20 questions a day (counted across devices; anything over waits, oldest due first). New questions go at the end and nothing is dropped. Keep it updated after every exam without asking; I use it at finals.
+Past-exam questions for the next exam (only if my instructor reuses past questions): copy them word for word from my earlier drills only (graded quizzes may be added once results are posted; exam questions are never pulled). They sit as unticked topics, and every exam-mode run mixes some in (fewer under 20 questions).

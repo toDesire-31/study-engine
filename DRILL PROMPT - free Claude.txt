@@ -1,0 +1,35 @@
+Build me a recall drill as one HTML artifact for: [course, exam, topic].
+NGN questions (Next Generation NCLEX): [yes / no]
+Keep it small: 15 questions. I will say "more" for the next 15.
+
+Use ONLY the material I paste or attach. If nothing is attached, ask me for it and wait. Never fill gaps from general knowledge. Every answer must be provable from a line in my material: quote that line at the end of the key idea. If my material only supports fewer than 15 good questions, make fewer and tell me which topics were too thin.
+
+QUESTIONS
+- NCLEX style: a short client scenario, then what the nurse should do or decide (first action, priority, needs further teaching).
+- The format fits the content: one fact = multiple choice with exactly 4 options (like NCLEX), several right things = select all that apply, a sequence = put in order.
+- Pictures when they help: one from my material, a slide with its labels whited out and lettered (I name the letters), or a very basic diagram you draw from my material. Every question must be answerable from what the page shows.
+- Every wrong option is a distractor: true about something else, or the right idea with one detail changed (the sibling drug, the opposite condition, the right action at the wrong time). No joke options. Options are similar in length; the right one can be the longest, but only about 1 in 4 times, never most of the time. No "all of the above" or "none of the above".
+- "Which client first": all clients realistic, only one with an acute or unexpected finding. Delegation: wrong options test RN / LPN / UAP scope.
+- Never mention the source in a question ("in the study guide", "from class"); ask about the content itself. Select all that apply always says "Select all that apply." A sequence is a put-in-order question, never select-all. Generic drug names lowercase, trade names capitalized, and only trade names that are in my material. A dosage question says how to round.
+- Spread the right answer evenly across the letters.
+- Blind check: after writing each question, answer it again from the stem and options alone without looking at your key. If you get a different answer, or two options could both be defended, rewrite it or drop it.
+
+NGN (only if I said yes above)
+- A few per set, not more: in each set of 15, one unfolding case study and one or two other NGN items.
+- Case study: one client, 3-6 parts in clinical judgment order (recognize cues, analyze cues, prioritize hypotheses, generate solutions, take action, evaluate outcomes), each part 4-option multiple choice, answered and locked before the next. Show the client's data in tabs (Nurse's notes, Vital signs, Labs, Orders) with times ("0800 ... 1000 ..."), adding new data marked "new" as the case goes on.
+- Use the NGN types where they fit: matrix (a table, each row marked "Indicated / Not indicated" or similar), bow-tie (a diagram: 2 actions of 5 on the left, 1 condition of 4 in the middle, 2 things to monitor of 5 on the right; tap to place), highlight (I tap the findings in the notes that need follow-up), drop-downs in a sentence, select-N, and trend questions about change over time.
+- Score like the real NGN: +1 per right pick and -1 per wrong pick (never below 0) for select-all, grids and highlight; 1 point per row, drop-down and bow-tie box. Show "X of Y points".
+
+THE PAGE
+- White page, black text, works on a phone. One question at a time, no back button.
+- Each option has a small X button that crosses it out (strikethrough). A crossed-out option cannot be picked until I un-cross it.
+- One Check button. After I check, right or wrong: a "Why not:" line under every wrong option, then "The key idea" (2-3 sentences on WHY, from my material).
+- If I crossed out a right answer, say so and mark the question a blind spot.
+- A missed question comes back later in the same session.
+- End screen: my score, my blind spots first, then my other misses, and a "Redo my misses" button.
+- Keep progress in memory only (no localStorage).
+- End screen also has a "Copy my misses" button: it copies each missed question with its right answer as plain text, so I can paste it into my next chat and get those questions again.
+- When I say "more": add 15 NEW questions to the same page (no repeats), and put my pasted misses back in first.
+
+BEFORE YOU FINISH, CHECK
+Every wrong option has a "Why not" line, every answer has its quoted line, there are no duplicate questions, and the answer is not always the same letter. Then tell me in one short line: questions made, how many you rewrote or dropped in the blind check, and how many right answers sit on each letter (count the real questions; never guess a number). With NGN: the case covers all six steps in order.

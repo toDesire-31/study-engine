@@ -1,0 +1,422 @@
+<!doctype html>
+<title>{{TITLE}}</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+<style>
+/* Layout: one reading column (the Recall Drill's 760px), sticky unit tabs, color-coded boxes like a printed study guide.
+   Single light theme on purpose: it matches the Recall Drill (white page, black ink). */
+:root{
+  --bg:#FFFFFF;--s2:#F4F4F4;--ink:#000;--ink2:#333;--ink3:#666;--line:#E0E0E0;--lineS:#B0B0B0;
+  --acc:#1F5FB0;--accS:#EAF1FB;
+  --pri:#B3261E;--priS:#FDF4F3;
+  --pt:#1E7B45;--ptS:#F2FAF5;
+  --fib:#1F5FB0;--fibS:#F3F7FD;
+  --key:#7A5800;--keyB:#B8860B;--keyS:#FFF8DD;
+  --mn:#6E45B0;--mnS:#F6F2FC;
+  --trap:#C2410C;--trapS:#FDF3EE;
+  --out:#0E6E73;--outS:#EFF8F8;
+  --miss:#8E3A7A;--missS:#FAF1F7;
+  --gold:#B8860B;--goldS:#FFF4CC;
+  --dp:Spectral,ui-serif,Georgia,serif;--bd:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mo:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+/* the guide scrolls inside #sc, not the page (2026-11-02): on the iPad the claude.ai frame grows to the whole
+   page's height, so the page itself never scrolls and links to a section went nowhere. A fixed-height scroller
+   keeps the frame screen-sized, so every #link and guide-url#section lands on its section. */
+html,body{height:100%;overflow:hidden}
+#sc{position:fixed;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){#sc{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bd);font-size:16px;line-height:1.58;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 96px}
+
+/* sticky bar */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:6;background:var(--bg);border-bottom:1px solid var(--line);margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-left,0px)) 0}
+.top .tt{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-family:var(--mo);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.top .tt b{color:var(--ink);font-weight:600}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding:8px 0 9px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;font-size:13.5px;font-weight:500;color:var(--ink3);text-decoration:none;padding:6px 11px;border:1px solid var(--line);border-radius:3px;white-space:nowrap}
+.tabs a:hover{background:var(--s2);color:var(--ink)}
+.tabs a.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.tabs a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.bar{height:3px;background:var(--s2)}
+.bar i{display:block;height:100%;width:0;background:var(--ink)}
+
+/* header */
+header.hd{padding:34px 0 8px}
+.eyebrow{font-family:var(--mo);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+header.hd h1{font-family:var(--dp);font-size:clamp(28px,6vw,38px);line-height:1.08;letter-spacing:-.015em;margin:6px 0 10px;text-wrap:balance}
+header.hd .sub{color:var(--ink2);max-width:62ch;margin:0}
+.stats{font-family:var(--mo);font-size:12px;color:var(--ink3);margin-top:12px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:18px 0 6px}
+.chip{display:inline-flex;align-items:center;padding:3px 8px;border-radius:2px;font-family:var(--mo);font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:600;border:1px solid}
+.chip.pri{color:var(--pri);background:var(--priS);border-color:var(--pri)}
+.chip.pt{color:var(--pt);background:var(--ptS);border-color:var(--pt)}
+.chip.fib{color:var(--fib);background:var(--fibS);border-color:var(--fib)}
+.chip.key{color:var(--key);background:var(--keyS);border-color:var(--keyB)}
+.chip.mn{color:var(--mn);background:var(--mnS);border-color:var(--mn)}
+.chip.trap{color:var(--trap);background:var(--trapS);border-color:var(--trap)}
+.chip.out{color:var(--out);background:var(--outS);border-color:var(--out)}
+.chip.miss{color:var(--miss);background:var(--missS);border-color:var(--miss)}
+details.toc{border:1px solid var(--line);border-radius:3px;margin:16px 0 8px}
+details.toc summary{cursor:pointer;padding:11px 14px;font-weight:600;font-size:14.5px;list-style:none;display:flex;justify-content:space-between}
+details.toc summary::-webkit-details-marker{display:none}
+details.toc summary::after{content:"+";font-family:var(--mo);color:var(--ink3)}
+details.toc[open] summary::after{content:"\2212"}
+details.toc>ol{margin:0;padding:4px 14px 14px 14px;list-style:none;display:grid;gap:12px}
+details.toc a{color:var(--ink);text-decoration:none}
+details.toc a:hover{text-decoration:underline}
+details.toc>ol>li>a{font-weight:600}
+details.toc .twk{font-family:var(--mo);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3);margin-right:6px}
+details.toc ol ol{list-style:none;padding:4px 0 0 12px;margin:0;display:grid;gap:2px;font-size:14px;color:var(--ink2);border-left:1px solid var(--line)}
+details.toc ol ol a{color:var(--ink2)}
+
+/* units and sections */
+section.unit{padding-top:26px}
+.uwk{font-family:var(--mo);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-top:30px;padding-top:18px;border-top:3px solid var(--ink)}
+h1.uh{font-family:var(--dp);font-size:clamp(26px,5vw,32px);line-height:1.12;margin:4px 0 6px;letter-spacing:-.01em;text-wrap:balance;scroll-margin-top:110px}
+section.unit{scroll-margin-top:100px}
+.uintro{color:var(--ink2);margin:0 0 4px}
+h2{font-family:var(--dp);font-size:22px;line-height:1.2;margin:40px 0 10px;text-wrap:balance;scroll-margin-top:110px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font-size:15.5px;font-weight:600;margin:20px 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+ul,ol{margin:0 0 12px;padding-left:22px;max-width:70ch}
+li{margin:3px 0}
+li::marker{color:var(--ink3)}
+b,strong{font-weight:600}
+.src{font-family:var(--mo);font-size:11px;color:var(--ink3);letter-spacing:.02em}
+.flag{display:inline-flex;align-items:center;gap:4px;font-family:var(--mo);font-size:10px;line-height:1.35;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--key);background:var(--goldS);border:1px solid var(--gold);border-radius:2px;padding:2px 7px;vertical-align:2px;margin-left:4px;white-space:normal;max-width:100%}
+/* flags in a heading or term sit on their own line under it, so they never wrap into the words (2026-11-02) */
+h2 .flag,h3 .flag,dt .flag{display:flex;width:fit-content;margin:7px 0 0;vertical-align:baseline;font-size:9.5px}
+h2 .flag+.flag,h3 .flag+.flag,dt .flag+.flag{margin-top:5px}
+
+/* boxes */
+.box{--c:var(--ink);--cS:var(--s2);border:1px solid var(--line);border-left:4px solid var(--c);background:var(--cS);border-radius:3px;padding:12px 16px 4px;margin:18px 0}
+.box.pri{--c:var(--pri);--cS:var(--priS)}
+.box.pt{--c:var(--pt);--cS:var(--ptS)}
+.box.fib{--c:var(--fib);--cS:var(--fibS)}
+.box.key{--c:var(--keyB);--cS:var(--keyS)}
+/* layer chain card (2026-11-16): 4 rows, cause to effect, at the top of a section */
+.chain{border:1px solid var(--line);border-radius:3px;padding:12px 16px;margin:14px 0 18px}
+.chain .bt{font-weight:600;margin-bottom:8px}
+.chain .chr{display:grid;grid-template-columns:24px 1fr;gap:10px;padding:6px 8px;border-left:3px solid var(--line);margin-top:3px;line-height:1.5}
+.chain .chn{font-weight:700;color:var(--ink2)}
+.box.mn{--c:var(--mn);--cS:var(--mnS)}
+.box.trap{--c:var(--trap);--cS:var(--trapS)}
+.box.out{--c:var(--out);--cS:var(--outS)}
+.box.miss{--c:var(--miss);--cS:var(--missS)}
+.bt{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;font-family:var(--mo);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--c)}
+.box.key .bt{color:var(--key)}
+.box p,.box ul,.box ol{font-size:15px}
+.box ol.fl{padding-left:22px}
+.box ol.fl li{margin:7px 0;line-height:1.9}
+.box .src{display:block;margin:-4px 0 10px}
+.revall{font-family:var(--mo);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:600;color:var(--fib);background:var(--bg);border:1px solid var(--fib);border-radius:2px;padding:4px 8px;cursor:pointer}
+.revall:focus-visible{outline:2px solid var(--fib);outline-offset:2px}
+
+/* blanks */
+.blank{font:inherit;color:inherit;display:inline-block;min-width:var(--w);padding:0 4px;margin:0 1px;border:0;border-bottom:2px solid var(--fib);background:var(--accS);border-radius:2px 2px 0 0;cursor:pointer;line-height:1.35;vertical-align:baseline;text-align:center}
+.blank::before{content:"\00a0"}
+.blank .ans{display:none}
+.blank.shown{background:transparent;cursor:default;min-width:0}
+.blank.shown::before{content:none}
+.blank.shown .ans{display:inline;color:var(--fib);font-weight:600}
+.blank:focus-visible{outline:2px solid var(--fib);outline-offset:1px}
+
+/* tables, comparison columns, definitions */
+.tw{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:3px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+th{font-family:var(--mo);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;text-align:left;color:var(--ink3);font-weight:600;background:var(--s2);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{font-weight:600}
+/* 'Common ending / prefix' column in the drug-class tables (his request 2026-11-07): stands out so he can build flashcards from it */
+th.end{background:var(--s2);color:var(--ink);border-left:3px solid var(--ink);white-space:nowrap}
+td.end{background:var(--s2);border-left:3px solid var(--ink);font-size:14px;min-width:150px}
+td.end b{font-family:var(--mo);font-size:15px;color:var(--ink);font-weight:600}
+td.end.none{background:transparent;border-left-color:var(--line);color:var(--ink3)}
+/* split drug rows (his ask 2026-11-17, for flashcards): one sub-row per drug in a class; shared cells span the group */
+td.sp{font-weight:400;border-bottom:1px dashed var(--lineS)}
+td.sp.spl{border-bottom:1px solid var(--line)}
+td.rs{border-bottom:1px solid var(--line)}
+tr:last-child td.spl,td.rs.lastg{border-bottom:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 16px}
+.two>div{border:1px solid var(--line);border-radius:3px;padding:10px 14px 2px;min-width:0}
+.two h4{margin:0 0 6px;font-family:var(--mo);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3)}
+.two ul{font-size:14.5px;padding-left:18px}
+@media (max-width:560px){.two{grid-template-columns:1fr}}
+dl.defs{display:grid;grid-template-columns:minmax(120px,30%) 1fr;margin:10px 0 16px;border-top:1px solid var(--line)}
+dl.defs dt,dl.defs dd{margin:0;padding:8px 0;border-bottom:1px solid var(--line)}
+dl.defs dt{font-weight:600;padding-right:12px}
+dl.defs dd{min-width:0}
+@media (max-width:520px){dl.defs{grid-template-columns:1fr}dl.defs dt{border-bottom:0;padding-bottom:0}}
+.seq{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0 16px;font-size:14px}
+.seq span{border:1px solid var(--ink);border-radius:3px;padding:4px 9px;font-weight:600;background:var(--bg)}
+.seq i{font-style:normal;color:var(--ink3)}
+
+/* figures */
+.fig{margin:18px 0}
+.zoom{display:block;width:100%;padding:0;border:1px solid var(--line);background:var(--bg);cursor:zoom-in;border-radius:3px;overflow:hidden}
+.zoom:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{font-family:var(--mo);font-size:11.5px;color:var(--ink3);margin-top:6px;line-height:1.45}
+.fig figcaption b{color:var(--ink2)}
+.figrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.figrow .fig{margin:10px 0}
+@media (max-width:560px){.figrow{grid-template-columns:1fr}}
+/* photos (2026-11-27): capped height so one photo never fills the phone screen; pairs stay side by side on phones */
+.fig.photo .zoom{background:var(--s2)}
+.fig.photo img{width:auto;max-width:100%;max-height:300px;margin:0 auto}
+.figrow .fig.photo img{max-height:220px}
+@media (max-width:560px){.figrow:has(.photo){grid-template-columns:1fr 1fr}.figrow .fig.photo img{max-height:160px}}
+/* whiteouts (his ask 2026-11-17): cover a picture's labels to test yourself. "Whiteout" under any picture -> drag
+   boxes over the labels, Done; then tap a box to peek. Boxes are saved on this device (localStorage). A guide can
+   also ship ready-made boxes ({fig:file|caption|wo=x,y,w,h;...} in % of the picture). */
+.zoom{position:relative}
+.wo-layer{position:absolute;inset:0}
+.wo-box{position:absolute;background:#fff;border:1.5px solid var(--ink);border-radius:2px;display:grid;place-items:center;font:700 12px var(--mo);color:var(--ink3);cursor:pointer}
+.wo-box.peek{background:transparent;border-style:dashed;color:transparent}
+.fig.wo-edit .zoom{cursor:crosshair;outline:2px dashed var(--ink);outline-offset:2px}
+.fig.wo-edit .wo-layer{touch-action:none}
+.fig.wo-edit .wo-box{background:rgba(255,255,255,.85);color:var(--bad)}
+.wo-bar{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:6px;font-size:12.5px;color:var(--ink3)}
+.wo-bar button{font:600 11.5px var(--mo);letter-spacing:.04em;padding:4px 9px;border:1px solid var(--lineS);border-radius:3px;background:var(--bg);color:var(--ink2);cursor:pointer;touch-action:manipulation}
+.wo-bar button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* picture Quiz me (2026-11-27, picked from 9 tested layouts): pictures load OPEN so you can learn from them;
+   Quiz me covers the boxes and walks them one at a time (say it, Reveal, Got it / Missed), then scores you. */
+.fig.wo-open .wo-box:not(.cur){background:transparent;border-color:transparent;color:transparent;pointer-events:none}
+.wo-box.cur{border:2.5px solid var(--acc);background:var(--accS);color:var(--acc);box-shadow:0 0 0 3px rgba(31,95,176,.18)}
+.wo-box.miss{border-color:var(--bad);color:var(--bad)}
+.wo-bar button.qz{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wo-bar button.got{border-color:var(--pt);color:var(--pt)}
+.wo-bar button.mis{border-color:var(--bad);color:var(--bad)}
+.wo-bar .ans{flex-basis:100%;font:600 16px/1.35 var(--bd);color:var(--ink);padding:6px 10px;background:var(--accS);border-left:3px solid var(--acc);border-radius:2px}
+.wo-bar .qn{font:600 12px var(--mo);color:var(--ink2);font-variant-numeric:tabular-nums}
+.wo-bar .wo-ed{border-color:transparent;background:transparent;text-decoration:underline;color:var(--ink3);padding:4px 2px}
+.wo-bar .wo-ed.on{text-decoration:none;background:var(--ink);color:#fff;padding:4px 9px}
+#lb .wo-wrap{position:relative;display:inline-block;max-width:100%;max-height:100%}
+#lb .wo-wrap img{display:block;max-width:100%;max-height:calc(100vh - 32px)}
+#lb{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:100%;background:#fff}
+
+footer{margin-top:56px;padding-top:16px;border-top:3px solid var(--ink);font-size:13.5px;color:var(--ink2)}
+footer p{max-width:none}
+a{color:var(--acc)}
+.top .tt a.home{color:var(--ink);text-decoration:none}
+.top .tt a.home:hover{text-decoration:underline}
+header.hd{scroll-margin-top:0}
+/* in-unit jump list */
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px;padding:0;list-style:none;max-width:none}
+.jump li{margin:0}
+.jump a{display:inline-block;font-size:13px;color:var(--ink2);text-decoration:none;border:1px solid var(--line);border-radius:3px;padding:4px 9px;background:var(--bg)}
+.jump a:hover{border-color:var(--ink);color:var(--ink)}
+.jump a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.drug{font-family:var(--mo);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:-4px 0 10px}
+details.toc .star{color:var(--keyB);margin-left:4px}
+/* Read me dropdown (2026-11-17): same look as Contents; holds how to use the guide + drill and how to answer a question */
+details.rm{margin-top:8px}
+details.rm .rmb{padding:2px 14px 12px;font-size:14.5px}
+details.rm .rml{font-family:var(--mo);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink3);font-weight:600;margin:14px 0 4px}
+details.rm .rml:first-child{margin-top:4px}
+details.rm h3{font-size:14.5px;margin:10px 0 2px}
+details.rm p{margin:6px 0}
+details.rm ol,details.rm ul{padding-left:22px;margin:4px 0 8px}
+details.rm li{margin:4px 0}
+details.rm a{text-decoration:underline}
+</style>
+
+<div id="sc">
+<div class="wrap">
+  <div class="top">
+    <div class="tt"><b><a href="#top" class="home">{{TITLE}}</a></b><span id="pos"></span></div>
+    <nav class="tabs" aria-label="Units">{{TABS}}</nav>
+    <div class="bar"><i id="prog"></i></div>
+  </div>
+
+  <header class="hd" id="top">
+    <div class="eyebrow">{{EYEBROW}}</div>
+    <h1>{{TITLE}}</h1>
+    <p class="sub">{{SUB}}</p>
+    <div class="stats">{{STATS}}</div>
+    <div class="legend" aria-label="Box colors">
+      <span class="chip key">Key ideas</span><span class="chip pri">Priority actions</span><span class="chip pt">Patient example</span>
+      <span class="chip fib">Fill in the blank</span><span class="chip mn">Memory trick</span><span class="chip trap">Common trap</span>
+      {{MISSCHIP}}<span class="chip out">Beyond the slides</span>
+      <span class="flag">&#9733; Instructor flagged</span>
+    </div>
+    <details class="toc"><summary>Contents</summary><ol>{{TOC}}</ol></details>
+    <!-- Read me dropdown (his ask 2026-11-17): how to use the guide + drill, and how to answer a question (2026-11-16,
+         test-taking method only, no course facts; matches the drill's distractors and cross-out). Was a Read me tab plus a
+         box; now one collapsed dropdown under Contents, same look. Edit the answering method only here. -->
+    <details class="toc rm" id="readme"><summary>Read me</summary><div class="rmb">
+      {{README}}
+      <div class="rml">How to answer a question</div>
+      <ol>
+        <li><b>Read the last line first.</b> What is it asking: first action, priority, needs more teaching?</li>
+        <li><b>Answer before you look.</b> Cover the options and say your own answer.</li>
+        <li><b>Match, then prove.</b> Pick the option that matches yours, then say why each other option is wrong.</li>
+      </ol>
+      <p><b>When the wrong options are distractors</b> (nearly right, on purpose):</p>
+      <ul>
+        <li>A distractor is usually <b>true about something else</b>: the sibling drug, the opposite condition, the right action at the wrong time. Ask &ldquo;what is this option really describing?&rdquo;</li>
+        <li>Down to two? Find the <b>one detail</b> that differs. That detail is what the question tests.</li>
+        <li><b>Cross out only what you can explain.</b> No reason, no cross-out.</li>
+        <li>Select-all: judge each option alone, as its own true/false.</li>
+        <li>Change an answer only for a reason you can name.</li>
+      </ul>
+    </div></details>
+  </header>
+
+  <main>
+{{BODY}}
+  </main>
+</div>
+</div>
+
+<div id="lb" hidden><img alt=""></div>
+
+<script>
+(function(){
+  // tap-to-reveal blanks
+  document.addEventListener('click', function(e){
+    var b = e.target.closest('.blank');
+    if (b) { b.classList.add('shown'); return; }
+    var r = e.target.closest('.revall');
+    if (r) {
+      var box = r.closest('.box'), show = r.textContent === 'Show all';
+      box.querySelectorAll('.blank').forEach(function(x){ x.classList.toggle('shown', show); });
+      r.textContent = show ? 'Hide all' : 'Show all';
+      return;
+    }
+    var z = e.target.closest('.zoom');
+    if (z) { var lb = document.getElementById('lb'); lb.innerHTML = '<img alt="">'; lb.querySelector('img').src = z.querySelector('img').src; lb.hidden = false; return; }
+    if (e.target.closest('#lb')) document.getElementById('lb').hidden = true;
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.getElementById('lb').hidden = true; });
+
+  // WHITEOUTS (his ask 2026-11-17): make your own label-covering boxes on any picture to test yourself.
+  // 2026-11-27 (picked from 9 tested layouts): pictures load OPEN; boxes are numbered; "Quiz me" covers them and walks
+  // one box at a time (say it, Reveal shows the answer in big text under the picture, Got it / Missed), then a score
+  // with Retry misses. "Cover all" = the old covered view (tap a box to peek). Labels for drawn maps come from the
+  // build (data-lab, read from the SVG's own text); custom boxes show the picture instead.
+  var WOK = 'wo:' + location.pathname + ':';
+  function woCustom(f){ try { return localStorage.getItem(WOK + f.dataset.wf) != null; } catch (_) { return false; } }
+  function woGet(f){ try { var v = localStorage.getItem(WOK + f.dataset.wf); if (v) return JSON.parse(v); } catch (_) {}
+    return f.dataset.wo ? f.dataset.wo.split(';').map(function(b){ return b.split(',').map(Number); }) : []; }
+  function woSet(f, boxes){ try { localStorage.setItem(WOK + f.dataset.wf, JSON.stringify(boxes)); } catch (_) {} }
+  function woLab(f, i){ var l = (!woCustom(f) && f.dataset.lab) ? f.dataset.lab.split('|') : []; return l[i] || ''; }
+  function esc(t){ return String(t).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function woDraw(f){
+    var z = f.querySelector('.zoom'), L = z.querySelector('.wo-layer'), bx = woGet(f);
+    if (!L) { L = document.createElement('div'); L.className = 'wo-layer'; z.appendChild(L); }
+    L.innerHTML = bx.map(function(b, i){ return '<span class="wo-box" data-k="' + i + '" style="left:' + b[0] + '%;top:' + b[1] + '%;width:' + b[2] + '%;height:' + b[3] + '%">' + (i + 1) + '</span>'; }).join('');
+    var bar = f.querySelector('.wo-bar'), ed = f.classList.contains('wo-edit');
+    if (ed) { f.classList.remove('wo-open'); bar.innerHTML = '<button type="button" class="wo-ed on">Done</button><span>Drag over a label to cover it. Tap a box to remove it.</span>' + (bx.length ? '<button type="button" class="wo-clr">Clear all</button>' : ''); return; }
+    if (!bx.length) { f.classList.add('wo-open'); bar.innerHTML = '<button type="button" class="wo-ed">Whiteout</button>'; return; }
+    var open = f.classList.contains('wo-open');
+    bar.innerHTML = '<button type="button" class="qz">Quiz me &middot; ' + bx.length + '</button><button type="button" class="wo-cov">' + (open ? 'Cover all' : 'Show all') + '</button>' +
+      (open ? '' : '<span>Tap a box to peek.</span>') + '<button type="button" class="wo-ed">Edit boxes</button>';
+  }
+  function qStart(f, order){ var n = woGet(f).length; f._q = {order: order || Array.from({length: n}, function(_, i){ return i; }), i: 0, got: 0, miss: []};
+    f.classList.remove('wo-open', 'wo-edit'); woDraw(f); qDraw(f, false); }
+  function qDraw(f, shown){
+    var q = f._q, bar = f.querySelector('.wo-bar'), boxes = f.querySelectorAll('.wo-box');
+    boxes.forEach(function(x){ x.classList.remove('cur'); });
+    if (q.i >= q.order.length) {
+      boxes.forEach(function(x){ x.classList.add('peek'); x.classList.toggle('miss', q.miss.indexOf(+x.dataset.k) >= 0); });
+      var ml = q.miss.map(function(k){ return '<b>' + (k + 1) + '</b> ' + esc(woLab(f, k) || 'see picture'); }).join(' &middot; ');
+      bar.innerHTML = '<span class="qn">' + q.got + ' / ' + q.order.length + ' right</span>' + (q.miss.length ? '<span class="ans">Missed: ' + ml + '</span><button type="button" class="qretry">Retry misses (' + q.miss.length + ')</button>' : '<span>All right.</span>') + '<button type="button" class="qend">Done</button>';
+      return; }
+    var k = q.order[q.i], b = f.querySelector('.wo-box[data-k="' + k + '"]');
+    if (b) { b.classList.add('cur'); b.classList.toggle('peek', shown); }
+    bar.innerHTML = '<span class="qn">' + (q.i + 1) + ' / ' + q.order.length + '</span>' +
+      (shown ? '<span class="ans">' + (k + 1) + '. ' + esc(woLab(f, k) || 'Check the picture: was yours right?') + '</span><button type="button" class="got">Got it</button><button type="button" class="mis">Missed</button>'
+             : '<span>Say box ' + (k + 1) + ' out loud, then reveal.</span><button type="button" class="qrv qz">Reveal</button><button type="button" class="qend">Stop</button>');
+  }
+  document.querySelectorAll('figure.fig').forEach(function(f){
+    var img = f.querySelector('img'); if (!img) return;
+    f.dataset.wf = img.getAttribute('src'); f.classList.add('wo-open');
+    var bar = document.createElement('div'); bar.className = 'wo-bar'; f.appendChild(bar);
+    woDraw(f);
+    var L = f.querySelector('.wo-layer'), st = null, ghost = null;
+    function pct(e){ var r = L.getBoundingClientRect();
+      return [Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)), Math.max(0, Math.min(100, (e.clientY - r.top) / r.height * 100))]; }
+    L.addEventListener('pointerdown', function(e){ if (!f.classList.contains('wo-edit')) return; e.preventDefault();
+      st = pct(e); ghost = document.createElement('span'); ghost.className = 'wo-box'; L.appendChild(ghost); try { L.setPointerCapture(e.pointerId); } catch (_) {} });
+    L.addEventListener('pointermove', function(e){ if (!st) return; var p = pct(e);
+      ghost.style.left = Math.min(st[0], p[0]) + '%'; ghost.style.top = Math.min(st[1], p[1]) + '%';
+      ghost.style.width = Math.abs(p[0] - st[0]) + '%'; ghost.style.height = Math.abs(p[1] - st[1]) + '%'; });
+    L.addEventListener('pointerup', function(e){ if (!st) return; var p = pct(e), w = Math.abs(p[0] - st[0]), h = Math.abs(p[1] - st[1]), bx = woGet(f);
+      if (w > 2 && h > 1.5) bx.push([Math.min(st[0], p[0]), Math.min(st[1], p[1]), w, h].map(function(v){ return Math.round(v * 10) / 10; }));
+      else {                                           // a tap (no drag) on a box in edit mode removes it
+        var k = -1; bx.forEach(function(b, i){ if (st[0] >= b[0] && st[0] <= b[0] + b[2] && st[1] >= b[1] && st[1] <= b[1] + b[3]) k = i; });
+        if (k >= 0) bx.splice(k, 1); }
+      st = null; woSet(f, bx); woDraw(f); });
+  });
+  document.addEventListener('click', function(e){
+    var f = e.target.closest('figure.fig'); if (!f) return;
+    var t = e.target;
+    if (t.closest('.wo-ed')) { f._q = null; f.classList.toggle('wo-edit'); if (!f.classList.contains('wo-edit')) f.classList.add('wo-open'); woDraw(f); return; }
+    if (t.closest('.wo-clr')) { woSet(f, []); woDraw(f); return; }
+    if (t.closest('.wo-cov')) { f._q = null; f.classList.toggle('wo-open'); woDraw(f); return; }
+    if (t.closest('.qrv')) { qDraw(f, true); return; }
+    if (t.closest('.qz')) { qStart(f); return; }
+    if (t.closest('.got') || t.closest('.mis')) { var q = f._q; if (t.closest('.got')) q.got++; else q.miss.push(q.order[q.i]); q.i++; qDraw(f, false); return; }
+    if (t.closest('.qretry')) { qStart(f, f._q.miss.slice()); return; }
+    if (t.closest('.qend')) { f._q = null; f.classList.add('wo-open'); woDraw(f); return; }
+    if (!t.closest('.zoom')) return;
+    // editing: no zoom. Quiz: tapping the current box reveals it. Covered: a box peeks. Otherwise a covered picture
+    // opens enlarged WITH its boxes; an open picture opens plain.
+    if (f.classList.contains('wo-edit')) { e.stopImmediatePropagation(); e.preventDefault(); return; }
+    var box = t.closest('.wo-box');
+    if (box && f._q) { e.stopImmediatePropagation(); e.preventDefault(); if (box.classList.contains('cur') && !box.classList.contains('peek')) qDraw(f, true); return; }
+    if (box) { e.stopImmediatePropagation(); e.preventDefault(); box.classList.toggle('peek'); return; }
+    var L = f.querySelector('.wo-layer');
+    if (L && L.children.length && !f.classList.contains('wo-open')) { e.stopImmediatePropagation(); e.preventDefault(); var lb = document.getElementById('lb');
+      lb.innerHTML = '<div class="wo-wrap"><img alt="" src="' + f.dataset.wf + '">' + L.outerHTML + '</div>'; lb.hidden = false; }
+  }, true);
+
+  // reading progress + active unit tab
+  var prog = document.getElementById('prog'), pos = document.getElementById('pos');
+  var units = [].slice.call(document.querySelectorAll('section.unit'));
+  var tabs = {}; document.querySelectorAll('.tabs a').forEach(function(a){ tabs[a.dataset.u] = a; });
+  var heads = [].slice.call(document.querySelectorAll('main h2'));
+  var sc = document.getElementById('sc');
+  function onScroll(){
+    var h = sc, max = h.scrollHeight - h.clientHeight;
+    prog.style.width = (max > 0 ? Math.min(100, h.scrollTop / max * 100) : 0) + '%';
+    var cur = null; units.forEach(function(u){ if (u.getBoundingClientRect().top < 140) cur = u; });
+    Object.keys(tabs).forEach(function(k){ tabs[k].classList.toggle('on', cur && cur.id === k); });
+    if (cur && tabs[cur.id]) { var t = tabs[cur.id]; if (t.offsetLeft < t.parentNode.scrollLeft || t.offsetLeft + t.offsetWidth > t.parentNode.scrollLeft + t.parentNode.clientWidth) t.parentNode.scrollLeft = t.offsetLeft - 12; }
+    var sec = null; heads.forEach(function(x){ if (x.getBoundingClientRect().top < 150) sec = x; });
+    pos.textContent = sec ? sec.textContent.split(' ')[0] : '';
+  }
+  sc.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // every in-page link (tabs, contents, jump lists, "see 4.2") scrolls the guide's own scroller to the exact
+  // section; the browser's default jump can try to scroll the claude.ai page instead, which does nothing on iPad
+  document.addEventListener('click', function(e){
+    var a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented) return;
+    var t = document.getElementById(decodeURIComponent(a.getAttribute('href').slice(1)));
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    try { history.replaceState(null, '', a.getAttribute('href')); } catch (_) {}
+  });
+})();
+// opened from a drill's Fix my misses card (guide-url#section-id): land on that section
+// (re-aims for 2 s while slide pictures above it load, unless the reader scrolls first)
+addEventListener('load', () => {
+  const t = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  if (!t) return;
+  let n = 0; const go = () => t.scrollIntoView({ behavior: 'instant' }), iv = setInterval(() => { go(); if (++n > 8) clearInterval(iv); }, 250);
+  ['wheel', 'touchstart', 'keydown'].forEach(e => addEventListener(e, () => clearInterval(iv), { once: true, capture: true }));
+  go();
+});
+</script>

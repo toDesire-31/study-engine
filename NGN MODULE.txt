@@ -1,0 +1,29 @@
+NGN MODULE (Next Generation NCLEX questions). Paste this after the drill prompt when "NGN questions" says yes.
+
+HOW MANY
+- About 1 in 10 questions are NGN, mixed in with the normal ones (every session of 10 or more gets at least 1 when any are ready). At least one unfolding case study per exam drill; spread the rest across the types below.
+- NGN questions follow every normal rule: only my materials, a proof line for every answer, a "Why not" line for every wrong choice, real distractors, generic names lowercase.
+- NGN questions stay out of the exam-style mode and the pre-test unless I say my exams use them.
+
+CLINICAL JUDGMENT STEPS
+Tag every NGN question to one step: recognize cues > analyze cues > prioritize hypotheses > generate solutions > take action > evaluate outcomes.
+
+THE TYPES
+1. Unfolding case study: one client, 3-6 parts in step order. The client's data sits in tabs (Nurse's notes, Vital signs, Lab results, Orders / MAR) with times ("0800 ... 1000 ..."). New entries appear as the case moves on, marked "new", and that tab opens first. Each part is answered and locked before the next opens. Parts are 4-option multiple choice.
+2. Bow-tie: a diagram with 2 slots on the left, 1 in the middle, 2 on the right, and three choice columns under it: left (5 choices, pick 2), middle (4 choices, pick 1), right (5 choices, pick 2). Usual labels: "Actions to take" | "Condition most likely experiencing" | "Parameters to monitor"; the right column can be another kind ("Questions to ask"). Tap a choice to place it, tap a placed one to take it back.
+3. Matrix / grid: 3-6 rows (findings, actions or client statements), 2-4 columns ("Indicated / Not indicated", "Expected / Report right away", "Understood / Needs more teaching"), one mark per row.
+4. Highlight: a short note or table; I tap the phrases that answer the ask ("Highlight the findings that require follow-up."). 4+ tappable phrases; the wrong ones are normal or expected for the condition.
+5. Trend: data at several times in the tabs; the ask is about the change (improving, compensating, getting worse), not one value.
+6. Extended drop-down and select-N: a sentence with 2-3 drop-downs ("The client is at highest risk for ___ as evidenced by ___."), or "Select the 3 actions ...".
+
+SCORING (like the real NGN)
+- +1 per right pick and -1 per wrong pick, never below 0: select-all, highlight, multiple-response grids.
+- 1 point per row, drop-down, case part and bow-tie box (bow-tie = 5 points, no minus).
+- "As evidenced by" pairs score only when both parts are right.
+- Show "X of Y points"; anything short of full marks counts as a miss and comes back.
+
+DISTRACTORS
+Findings that are true but expected for the condition, actions right for a different condition or at the wrong time, the sibling drug's effect, and a nearby condition the cues do not support.
+
+DATA
+Every value is realistic for the condition and uses my course's lab ranges. No question depends on data the page does not show.

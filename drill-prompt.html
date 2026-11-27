@@ -1,0 +1,429 @@
+<title>Recall Drill Prompt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@600;700&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one reading column, the prompt as the page's main object; same white/black world as the drill itself (single light theme by choice) */
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --ink:#111111; --ink2:#3A3A3A; --ink3:#6B6B6B;
+  --line:#E2E2E2; --panel:#F6F6F4; --gold:#B8860B; --goldS:#FFF4CC; --ok:#1E7B45;
+  --dp:Spectral,ui-serif,Georgia,serif; --bd:"IBM Plex Sans",system-ui,sans-serif; --mo:"IBM Plex Mono",Consolas,ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bd);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:820px;margin:0 auto;padding-inline:20px;padding-block:36px 72px;display:flex;flex-direction:column;gap:28px}
+.eyebrow{font-family:var(--mo);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3)}
+h1{font-family:var(--dp);font-size:clamp(30px,6vw,40px);font-weight:700;letter-spacing:-.015em;line-height:1.08;margin:6px 0 10px;text-wrap:balance}
+h2{font-family:var(--dp);font-size:21px;margin:0 0 10px;text-wrap:balance}
+.lead{font-size:17px;color:var(--ink2);max-width:62ch;margin:0}
+header{border-bottom:2px solid var(--ink);padding-bottom:20px}
+ol.steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;max-width:66ch;color:var(--ink2)}
+ol.steps b{color:var(--ink)}
+.promptbox{border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:3px;background:var(--panel)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:env(safe-area-inset-top,0px);z-index:2}
+.bar .meta{font-family:var(--mo);font-size:12px;color:var(--ink3)}
+.btn{font-family:var(--bd);font-size:14px;font-weight:600;padding:10px 18px;border-radius:3px;border:1px solid var(--ink);background:var(--ink);color:#fff;cursor:pointer}
+.btn:hover{background:#2a2a2a}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn.done{background:var(--ok);border-color:var(--ok)}
+pre{margin:0;padding:18px 16px 22px;font-family:var(--mo);font-size:13.5px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+pre strong{font-weight:600;color:var(--ink)}
+pre mark{background:var(--goldS);color:var(--ink);border-radius:2px;padding:0 2px}
+.legend{font-size:13.5px;color:var(--ink3);margin:0}
+.legend mark{background:var(--goldS);color:var(--ink);padding:0 3px;border-radius:2px;font-family:var(--mo);font-size:12.5px}
+.note{border-top:1px solid var(--line);padding-top:22px}
+.note ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;color:var(--ink2);max-width:66ch}
+code{font-family:var(--mo);font-size:.9em;background:var(--panel);padding:1px 5px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Nursing School &middot; Drill Engine</div>
+    <h1>Recall Drill Prompt</h1>
+    <p class="lead">Paste this into Claude to rebuild the recall drill from scratch, or to give a friend the same kind of drill for any exam.</p>
+  </header>
+
+  <section>
+    <h2>How to use it</h2>
+    <ol class="steps">
+      <li><b>Copy the prompt</b> and fill in the lines under ABOUT MY EXAM (say yes to NGN questions for Med-Surg, specialty courses or NCLEX prep).</li>
+      <li><b>Upload your course materials</b> in the same message: the study guide, slides, textbook chapters, in-class quizzes, iClicker questions, practice quizzes. Claude waits for them and will not start building without them.</li>
+      <li><b>Send it to Claude.</b> In Claude Code the Drill Engine already knows how the drill behaves. In a normal chat, also paste the behaviour spec (below) after the prompt.</li>
+    </ol>
+  </section>
+
+  <section class="promptbox" aria-label="The prompt">
+    <div class="bar">
+      <span class="meta">107 lines &middot; plain text</span>
+      <button class="btn" id="copy" type="button">Copy prompt</button>
+    </div>
+    <pre id="prompt">Build me an active-recall exam drill.
+
+<strong>=== FIRST: MY MATERIALS (do not start without them) ===</strong>
+Do not plan, outline or build anything until my course materials are uploaded. If nothing is attached or pasted with this message, reply ONLY with a short list asking me to upload what I have, then wait:
+- the study guide (the most important file)
+- lecture slides and class notes
+- in-class quizzes, iClicker or poll questions, practice quizzes and graded quizzes
+- the textbook chapters on this exam, or their review questions
+- anything else the instructor gave or highlighted: lab values, drug lists, review decks, class recordings or transcripts
+When the materials arrive, list what you received for each topic and name any topic with no material yet. If a topic has nothing, ask me whether I will upload more or you should build without it. Never fill a gap from general knowledge.
+
+<strong>=== ABOUT MY EXAM (fill this in) ===</strong>
+Course and exam: <mark>[e.g. Pharmacology Exam 2, Friday Oct 16, 50 questions]</mark>
+Course type: <mark>[pharm / clinical (vitals, labs, dosage) / non-clinical (Foundations, Nutrition)]</mark>
+NGN questions (Next Generation NCLEX): <mark>[yes / no]</mark> (yes = about 1 in 10 questions are NGN; paste NGN MODULE.txt after this prompt)
+Topics, in the order my instructor teaches them: <mark>[e.g. Lipids, Diuretics, Antihypertensives, Heart failure...]</mark>
+My materials (attached or pasted in this same message): <mark>[study guide, slides, textbook chapters, in-class quizzes, iClicker questions, practice quizzes, lab values...]</mark>
+Highest-yield sources for the LAST PASS: <mark>[e.g. the study guide, passages the instructor highlighted, the tutors&#x27; review deck, questions asked in class, graded practice quizzes]</mark>
+Topics that come back more often (high ROI): <mark>[e.g. terminology is half the quiz bank; material carried over from the last exam]</mark>
+Supplemental materials (lower priority): <mark>[e.g. optional readings, extra videos; or &quot;none&quot;]</mark>
+
+<strong>=== WHAT TO BUILD ===</strong>
+A recall drill and a Mastery Study Guide for the same exam, built together.
+- The drill: one self-contained HTML page (no installs, works offline and on a phone, all questions built in). How it behaves is fixed in DRILL BEHAVIOUR SPEC.txt, which I paste after this prompt. If the Drill Engine is already set up on this computer (build-exam.py config-&lt;exam&gt;.json), use it and only write content; otherwise build the page from the spec.
+- The guide: a second page that teaches the same facts in lecture order: mechanism first, priority actions, patient example, common trap, memory trick, tap-to-reveal blanks, a Key ideas box per section.
+- They must agree: every fact on a concept card appears in the guide section it links to, and each card shows that section&#x27;s Key ideas with a link to it. Both get the same &quot;Read me&quot; (how to use the drill, the guide, and both together: drill to find and prove, guide to look up and re-learn). When either changes, update and republish both.
+Study guide rules:
+- Every drug table has these columns: Class, Generic (Trade), Indication, C/I, Adverse effects, Nursing / teaching, Black box. Use only trade names that appear in my files. Fill each cell from my slides first, then my course textbook; a cell neither covers reads &quot;- (not in materials)&quot;; never fill it from general knowledge. When a class has more than one drug, give each drug its own sub-row: write the cells that differ by drug as &quot;drug A ---- drug B&quot; (one part per drug, same count in every split cell of the row) and leave shared cells (class, indication) whole so they span the group. One drug = no ----.
+- Lab ranges and therapeutic drug levels: when my materials give one (potassium, INR, aPTT, digoxin, lithium...), use the course&#x27;s exact numbers, not the textbook&#x27;s, and mark the value where the nurse&#x27;s action changes (hold vs. report).
+- Leave out slide pictures that have yellow highlighter on them; keep their facts in the text. Slides with only an Important sticky are fine.
+- Every section the instructor flagged gets a say-aloud memory trick.
+
+- &quot;How to answer a question&quot; box at the very top, a few lines, method only (no course facts): read the last line first, answer before looking at the options, pick the match and then prove each other option wrong. A distractor is usually true about something else (the sibling drug, the opposite condition, the right action at the wrong time); between two options find the one detail that differs; cross out only what I can explain; judge each select-all option alone; change an answer only for a reason I can name.
+
+<strong>=== BUILDING IT IN A NORMAL CHAT (no Drill Engine) ===</strong>
+A whole drill and guide will not fit in one reply, so build in stages and wait for me to say &quot;next&quot; between them:
+1. Materials list + exam pattern map + the topic list with how many questions each topic will get.
+2. The drill page with the first batch (about 40 questions, every topic represented).
+3. More batches of about 40, added to the SAME page, until every topic is covered. Never repeat a question from an earlier batch.
+4. The study guide, one unit per reply.
+5. The check report (see the end of this prompt).
+If you run out of room, stop after the last COMPLETE question (never cut one off half-written), say how many are done and what comes next, and continue from there when I say &quot;next&quot;. Keep every earlier question; never shorten or drop them to save space.
+
+<strong>=== EXAM PATTERNS (before writing any question) ===</strong>
+Write a short pattern map from my materials: which question came from which source, what skill it tests, and what changed (client words instead of the term, reversed reasoning, lab trends, a risk turned into a nursing check). Mark each match exact, structural or broad, and report questions with no match. Keep instructor questions, tutor questions and publisher questions separate, count alternate versions of one assessment once, and analyze quizzes and exams separately. Say so when evidence is thin. Questions you write copy these moves.
+Rate every concept on two separate scales: likely (1 repeated instructor evidence, 2 named by the instructor or lightly tested, 3 no instructor questions) and core (worth keeping after the exam: instructor-named prototype, patient safety, or something later material depends on). Tiers only change study order and spacing. They never remove a question or topic, and questions you wrote never count as evidence. No percentages and no claims about exact questions.
+
+<strong>=== THE QUESTIONS (the most important part) ===</strong>
+0. Sources and style:
+   - Use only my materials. Never remove a question I upload (fixing a known typo is fine; a question I ask to take out is retired, never deleted). Skip textbook-only sections the class did not cover; my slides win where they differ. Study guides can contain instructor mistakes: trust slides and quizzes over them, and flag a suspect answer key instead of changing it.
+   - ANSWER PROOF: for every question you write, record the exact line from my materials that proves the right answer, with its source. No line, no question. Then BLIND-CHECK the key: answer each question you wrote again from the stem and options alone, without looking at your key; if your second answer differs, or two options could both be defended, rewrite the question or drop it. (Engine: proof-&lt;exam&gt;.py; the build stops on a written question without one.)
+   - Supplemental materials get fewer questions and mostly feed the rationales. They stay out of the last pass unless the instructor emphasized them in class.
+   - Every question you write is NCLEX style: a short client scenario (age, sex, situation; vitals and labs only in clinical courses) puts the nurse in the moment, and the question asks what the nurse should DO or DECIDE. Use stems like &quot;Which action should the nurse take first?&quot;, &quot;Which finding requires immediate follow-up?&quot;, &quot;Which statement by the client indicates a need for further teaching?&quot;, &quot;Which client should the nurse see first?&quot; and &quot;Which response by the nurse is best?&quot;. Say &quot;client&quot; the way NCLEX does.
+   - What new questions test: mainly the PROTOTYPE of each drug class or concept and what is most likely on the exam (named in the study guide, slides, iClickers or quizzes), not minor items. Word them the way my instructor (iClickers, slides) and the textbook word theirs: same length, vocabulary and style of ask, still NCLEX style.
+   - Test application and analysis (prioritization, safety, delegation, teaching, recognizing and responding to cues), not definition recall. Even a term or definition is asked through a client situation: the format in rule 2 decides how I answer, the question itself is still a scenario.
+   - Coverage (added 11/18 from a top nursing-prompt review; only where my materials teach it): expected vs unexpected findings, early vs late signs, how to tell similar conditions apart (my misses are usually a fact true about the opposite condition), and the priority assessment, lab, med and teaching point for each condition. Priority frameworks (ABCs, Maslow, safety) only when my course taught them.
+   - &quot;See first&quot; questions: every client has realistic findings for their condition; all but one are expected or stable, and one is an acute or unexpected cue. Delegation questions: the distractors test scope (assessment, teaching, evaluation and unstable clients stay with the RN). Only when my materials cover delegation.
+   - Options are plausible actions or findings of the same kind, parallel and similar in length: in a question you write, the right answer may be the longest option, but not most of the time: per topic it is the single longest about as often as any other option (~1 in 4; qrules warns over 35% or under 10%), and never stands far out (over 1.5x the median option = rewrite the distractors). Options never label a drug with its class (&quot;omeprazole (proton pump inhibitor)&quot;) unless the source question does; knowing the class is tested. No &quot;all/none of the above&quot;; absolutes only when they are the real rule. Select-all says &quot;Select all that apply.&quot;. Questions copied word for word from a source keep their options.
+   - Every question is ONE section: the scenario and the ask in one block, worded as the professor would write it. No headline plus a &quot;From: ...&quot; line, no &quot;which one matches?&quot;.
+   - Never name the source in a stem or option (no &quot;in your course&quot;, &quot;the lecture says&quot;, &quot;on your slide&quot;, reading, article, author or document names). Ask about the content itself; the source goes only at the end of the explanation.
+   - Select-all is always asked whole, never split into true/false. A matching row is only asked alone when it has its own written one-section question.
+   - Draft a few versions of each question and keep the one that sounds most like the professor&#x27;s exam. Spread questions across each topic&#x27;s main ideas.
+1. WHY FIRST: I want to understand, not memorize. Every explanation teaches the reason (what happens in the body or the situation, so what the drug or action does, so what the nurse does), every wrong-option line says why that option fails, and every question you write makes me use the reason (predict an effect, explain a finding, choose an action because of why it works), never just recall a label. My instructor&#x27;s own questions keep their wording; only their explanations get the why. The study guide works the same way: every fact comes with its because, blanks hide the reason, Key ideas are cause and effect.
+   Copy every explanation from my materials in full (watch for text cut off at page or line breaks), and give every math question a worked setup. Do not add outside facts. If something in my materials looks wrong, say so in that question&#x27;s explanation instead of teaching it.
+2. The format must fit the content, like my real exam:
+   - a sequence (a pathway, the order of an exam) -&gt; put in order (3 to 8 steps), never select-all with every box right
+   - several correct things (signs of a condition, labs to monitor) -&gt; select all that apply
+   - one fact (a term, a value, a drug) -&gt; multiple choice, or fill-in-the-blank with a word bank
+   - parallel pairs (drug -&gt; class, nerve -&gt; test) -&gt; matching table, 3 or 4 rows, each row a dropdown; mix tables with a repeated answer and tables with an extra option, and say so under the table (never &quot;each option is used once&quot;)
+   - a statement that is clearly true or false -&gt; true/false
+   - 2 to 4 related facts in one or two sentences -&gt; a sentence with 2 to 4 dropdown blanks
+   - dosage calculation -&gt; I type the number (strict clinical scoring, classic wrong numbers explained). Every dosage stem states the rounding rule my course uses (&quot;Round to the nearest tenth.&quot;). No other Question Bank question is typed.
+3. Every wrong option is a DISTRACTOR, written on purpose, so I train telling right from wrong instead of passing by elimination: true about something else, or the right idea with one decisive detail changed (the sibling drug, the opposite condition, the right action at the wrong time or for the wrong client, a nearby value, the classic look-alike term). Each one matches a mistake a student really makes (name it in the misconception labels, rule 8). No filler, nothing I can rule out without knowing the material, and every distractor still definitely wrong. Multiple choice shows exactly 4 options (the answer + 3 distractors), like NCLEX; when more wrong options are written, the drill rotates 3 of them each time (the one I fell for first).
+3b. IMAGES, when a picture helps (anatomy, a lab or monitor strip, equipment, a wound, a chart): a picture from my files, a WHITEOUT of a slide (its labels covered by white boxes lettered A, B, C, named in a matching table or blanks), or a very basic diagram drawn from my materials (simple SVG shapes and labels). The question must be answerable from what the page shows. Never use a slide picture with yellow highlighter on it.
+4. True/false: within every topic, the true/false statements you write are half true and half false. My instructor&#x27;s own true/false questions stay as they are and do not count toward the balance. A false statement&#x27;s explanation gives the true version.
+5. Explanations:
+   - &quot;The key idea&quot;: a 3-5 sentence teaching rationale on WHY (the mechanism), not a restatement of the answer, citing my material.
+   - For EVERY wrong option, one plain sentence saying what that option actually is, does or belongs to. For a math wrong answer, name the exact mistake (e.g. &quot;2.8 forgets the drop factor&quot;).
+6. End each explanation with its source in brackets, e.g. (study guide). No duplicate questions.
+7. Mark the LAST PASS set: the questions taken from the highest-yield sources I named above.
+8. Concept cards and misconception labels for every drill: group the questions into concepts in teaching order, each card with a few points from my materials and its source, and give common wrong picks a short label naming the mistake (e.g. &quot;confuses hypo- with hyperkalemia&quot;).
+9. LAYER CHAINS: one 4-layer cause-and-effect chain for each prototype and each core concept, only from my materials, and only where my materials support all 4 layers (list the concepts you skipped). Pharm: 1 Body (normal physiology) &gt; 2 Drug (what it blocks or does) &gt; 3 Effect (therapeutic and adverse, and WHY it follows from layer 2) &gt; 4 Nurse (assess / hold / teach / report). Other courses: 1 Problem or cause &gt; 2 What you see &gt; 3 Priority nursing action &gt; 4 How you know it worked. Each layer has a full sentence and a short form, and 4 distractors with a &quot;why not&quot; line each, drawn from SIBLING chains (the same layer of a neighbouring chain). Tag a normal question to its chain and layer where one fits.
+
+<strong>=== COURSE MODULES (use the one that matches Course type) ===</strong>
+PHARM: drug names written generic (Trade) in questions and explanations, with a trade-name table per topic (only trade names in my files). Generic names always lowercase, even at the start of a sentence; only trade names capitalized (&quot;loratadine (Claritin)&quot;). Questions that TEST the trade name never go in the Question Bank; trade names are drilled only in the Speed round. Pharm layer chains. Prototype drug of each class first.
+CLINICAL: vitals and labs in scenarios, the course&#x27;s lab ranges (see Study guide rules), dosage calculations with the course&#x27;s rounding rule, the &quot;see first&quot; and delegation rules above.
+NON-CLINICAL (Foundations, Nutrition...): scenarios without vitals or labs; non-pharm layer chains.
+NGN (when &quot;NGN questions&quot; says yes, any course type): follow NGN MODULE.txt, pasted after this prompt: about 1 in 10 questions, at least one unfolding case study, bow-tie, matrix / grid, highlight, trend and extended drop-down items, each tagged to a clinical judgment step and scored like the real NGN.
+
+<strong>=== BEFORE YOU GIVE IT TO ME, CHECK AND TELL ME THE NUMBERS ===</strong>
+One pass, one report (in the engine the builder, qrules.py and audit-built.py do most of it). Every number must be real: if you can run code, run the checks as code on the finished page; if you cannot, count from the actual questions and write &quot;not simulated&quot; next to anything you could not test. Never estimate or invent a number.
+- Blind key check: N of N written questions re-answered without the key, how many you rewrote or dropped.
+- What material each topic came from, and any topic left thin or empty.
+- Questions per topic and per format, zero duplicates.
+- Coverage: how many written questions test expected vs unexpected findings, early vs late signs, and telling similar conditions apart; name any condition in my materials with none.
+- Answer proof: N of N written questions. Wrong-option explanations: N of N. Concept cards: questions covered N of N. Layer chains: N built, concepts skipped.
+- Question rules on every question (no source wording, &quot;Select all that apply.&quot;, a &quot;Why not&quot; for every wrong option, no all/none of the above, no sequence as select-all, no trade-name question, generic names lowercase, right answer longest only ~1 in 4 per topic, rounding rule in every dosage stem): how many you fixed.
+- Distractors: every wrong option of every question you wrote is the same kind as the answer, tied to a named mistake and definitely wrong. List any question where you could not write at least 3.
+- Simulate a few thousand questions: how often the answer lands in each letter, and true/false percent true per topic with the longest streak.
+- Simulate several sessions in a row, single topics and all topics: zero questions back from the previous session while unanswered ones were left.
+- Run the pre-test (3 per topic, 2 if more than 10 topics, no last-pass questions, never the same topic twice in a row, a level saved for every topic) and an exam-mode session (10-50 only, no feedback until the end).
+- Cross out the right answer on one multiple-choice and one select-all question: recorded as a blind spot, shown in the verdict and the review screen, first in Re-learn my misses.
+- With NGN: case studies built, NGN items per type, questions per clinical judgment step (all six covered), and one scored example of each type showing the points.
+
+<strong>=== AFTER EACH EXAM: LONG-TERM REVIEW ===</strong>
+Carry my misses and up to 3 questions per core concept into one cumulative review drill with long gaps (3, 14, 45, 120 days), no exam date, its own saved progress, and at most 20 questions a day (counted across devices; anything over waits, oldest due first). New questions go at the end and nothing is dropped. Keep it updated after every exam without asking; I use it at finals.
+Past-exam questions for the next exam (only if my instructor reuses past questions): copy them word for word from my earlier drills only (graded quizzes may be added once results are posted; exam questions are never pulled). They sit as unticked topics, and every exam-mode run mixes some in (fewer under 20 questions).</pre>
+  </section>
+  <p class="legend">Highlighted parts like <mark>[e.g. ...]</mark> are the ones to replace with your own exam's details.</p>
+
+  <section>
+    <h2>NGN module</h2>
+    <p class="lead" style="font-size:15.5px">Next Generation NCLEX questions: case studies, bow-ties, grids, highlights. Paste it after the prompt when you answer yes to NGN questions.</p>
+  </section>
+  <section class="promptbox" aria-label="The NGN module">
+    <div class="bar">
+      <span class="meta">29 lines &middot; plain text</span>
+      <button class="btn" id="copyn" type="button">Copy NGN module</button>
+    </div>
+    <pre id="promptn">NGN MODULE (Next Generation NCLEX questions). Paste this after the drill prompt when &quot;NGN questions&quot; says yes.
+
+HOW MANY
+- About 1 in 10 questions are NGN, mixed in with the normal ones (every session of 10 or more gets at least 1 when any are ready). At least one unfolding case study per exam drill; spread the rest across the types below.
+- NGN questions follow every normal rule: only my materials, a proof line for every answer, a &quot;Why not&quot; line for every wrong choice, real distractors, generic names lowercase.
+- NGN questions stay out of the exam-style mode and the pre-test unless I say my exams use them.
+
+CLINICAL JUDGMENT STEPS
+Tag every NGN question to one step: recognize cues &gt; analyze cues &gt; prioritize hypotheses &gt; generate solutions &gt; take action &gt; evaluate outcomes.
+
+THE TYPES
+1. Unfolding case study: one client, 3-6 parts in step order. The client&#x27;s data sits in tabs (Nurse&#x27;s notes, Vital signs, Lab results, Orders / MAR) with times (&quot;0800 ... 1000 ...&quot;). New entries appear as the case moves on, marked &quot;new&quot;, and that tab opens first. Each part is answered and locked before the next opens. Parts are 4-option multiple choice.
+2. Bow-tie: a diagram with 2 slots on the left, 1 in the middle, 2 on the right, and three choice columns under it: left (5 choices, pick 2), middle (4 choices, pick 1), right (5 choices, pick 2). Usual labels: &quot;Actions to take&quot; | &quot;Condition most likely experiencing&quot; | &quot;Parameters to monitor&quot;; the right column can be another kind (&quot;Questions to ask&quot;). Tap a choice to place it, tap a placed one to take it back.
+3. Matrix / grid: 3-6 rows (findings, actions or client statements), 2-4 columns (&quot;Indicated / Not indicated&quot;, &quot;Expected / Report right away&quot;, &quot;Understood / Needs more teaching&quot;), one mark per row.
+4. Highlight: a short note or table; I tap the phrases that answer the ask (&quot;Highlight the findings that require follow-up.&quot;). 4+ tappable phrases; the wrong ones are normal or expected for the condition.
+5. Trend: data at several times in the tabs; the ask is about the change (improving, compensating, getting worse), not one value.
+6. Extended drop-down and select-N: a sentence with 2-3 drop-downs (&quot;The client is at highest risk for ___ as evidenced by ___.&quot;), or &quot;Select the 3 actions ...&quot;.
+
+SCORING (like the real NGN)
+- +1 per right pick and -1 per wrong pick, never below 0: select-all, highlight, multiple-response grids.
+- 1 point per row, drop-down, case part and bow-tie box (bow-tie = 5 points, no minus).
+- &quot;As evidenced by&quot; pairs score only when both parts are right.
+- Show &quot;X of Y points&quot;; anything short of full marks counts as a miss and comes back.
+
+DISTRACTORS
+Findings that are true but expected for the condition, actions right for a different condition or at the wrong time, the sibling drug&#x27;s effect, and a nearby condition the cues do not support.
+
+DATA
+Every value is realistic for the condition and uses my course&#x27;s lab ranges. No question depends on data the page does not show.</pre>
+  </section>
+
+  <section>
+    <h2>Behaviour spec, for a plain chat</h2>
+    <p class="lead" style="font-size:15.5px">How the drill behaves. Claude Code has it built in; a normal chat needs it pasted after the prompt.</p>
+  </section>
+  <section class="promptbox" aria-label="The behaviour spec">
+    <div class="bar">
+      <span class="meta">135 lines &middot; plain text</span>
+      <button class="btn" id="copys" type="button">Copy spec</button>
+    </div>
+    <pre id="prompts">DRILL BEHAVIOUR SPEC
+How every recall drill behaves, and how the engine is built. Moved out of DRILL PROMPT.txt on 2026-11-17 so the prompt
+holds only what changes per exam (materials, question rules, checks). drill-template.html + build-drill.py implement
+everything below; a new exam never needs it repeated.
+In a plain Claude chat (no engine), paste this file after DRILL PROMPT.txt so the chat can build the page itself.
+
+<strong>=== HOW THE DRILL WORKS ===</strong>
+On-screen text stays minimal: I can work out how the drill works. Cards, hints and the Read me say only what I cannot deduce, in a line or two; extra information goes under a closed &quot;Details&quot; style label, not a new card. This applies to interface text, not to question explanations.
+
+Main screen, top to bottom:
+- If a session was interrupted: &quot;Resume where I left off&quot; / &quot;Start fresh instead&quot;.
+- MY MISSES card (one card, at the top, once I have answered anything): &quot;N to fix&quot; plus how many are blind spots and how many are due today. Two buttons, each with one short line under it: &quot;Test my misses&quot; (the exact questions I got wrong, as a quiz, no hints) and &quot;Re-learn my misses&quot; (the idea first, then a different question on it). The spaced checks due today are part of Re-learn, never a separate button: they come first, with no teaching, and the line under the button says how many. A third button, &quot;Down to two&quot; (shown once 5 or more questions qualify; a question qualifies when it is single-answer multiple choice with 3 or more options and EITHER I have picked one of its wrong options before OR one of its wrong options has a misconception label): up to 20 of them, each showing only the right answer and ONE distractor, the option I picked wrong before or else one with a misconception label; my own wrong picks come first, then questions I am still missing. It trains the last decision between two options. Practice only: a miss counts as a miss, a right answer never moves the question toward solid, and there is no cross-out with two options. A closed &quot;Details&quot; label holds my miss rate, when the next spaced check is due, and a link to the full My misses screen.
+- PRE-TEST card (the level check), marked &quot;Start here&quot; while I have no saved answers: &quot;Pre-test - N questions&quot;. It asks 3 questions from EVERY topic (2 when there are more than 10 topics; or 3, 5 or 7 per topic when I say some topics matter more), NEVER a last-pass question (the last pass stays fresh), high-ROI topics and starred ones first, in mixed formats, interleaved so the same topic never comes twice in a row, with Think first as usual. It runs the WHOLE set. Its stop button reads &quot;Stop pre-test&quot; and warns that topics not reached get no level. Results show each topic&#x27;s level: Strong 80%+, Okay 60-79%, Weak under 60% (from the pre-test plus my saved answers), then the last pass as the next step. Once taken, the card shrinks to one line at the bottom of the main screen (&quot;Pre-test - date, score - Retake&quot;) with topic levels under a closed label; a pre-test in progress keeps the full card with &quot;Resume pre-test - k of N done&quot;.
+- READY FOR THE EXAM card (needs the exam date): days left, exam-mode average (last 3) and last-pass solid % as bars with a 90% goal line, misses due, and ONE next step. Not a score prediction.
+- LAST PASS card: &quot;Last pass - N questions&quot;, one sentence on where the set comes from, a status bar (solid / right once / shaky / not answered yet), and &quot;Start last pass - all N&quot; and &quot;Just the 20 weakest&quot;. A last pass asks every question in the set once, shakiest first.
+- SPEED ROUND card (separate from the Question Bank, only when the exam has a trade-name table): &quot;Generic -&gt; trade&quot; or &quot;Trade -&gt; generic&quot;, 10 pairs a round, last round&#x27;s misses first, I type the name. Practice only: it never changes Question Bank progress. Forgiving matching: ignore case, spaces, hyphens and punctuation; allow 1 letter off for names of 4-5 letters and 2 for 6+ letters, unless the typo is as close to a different drug in the list (look-alike); a wrong verdict has a one-tap &quot;Count as right (typo)&quot;. The results show score, time, misses with the right names, and my best score per direction.
+- QUESTION BANK card (the session settings), with a closed &quot;How questions come back&quot; label holding the short explanation of resting and solid:
+  - Topic checkboxes. My ticked topics are remembered on each device. Past-exam topics sit in the list unticked; ticking only past-exam topics asks my past-exam misses first, then graded-quiz questions.
+  - TODAY&#x27;S MIX (for a limited session with no &quot;Only...&quot; filter, exam mode included): the ticked topics are today&#x27;s focus and get 70% of the questions by default; the other 30% comes from topics I have already studied, so earlier days keep coming back (topics I have never studied stay out). A -/+ control changes the split in 10% steps whenever I want (remembered). Auto splits each part by my level in each topic (Weak 3x, Okay 2x, Strong 1x, no level yet 2x) and gives review topics up to 1.5x more when more of their questions are due. &quot;Custom&quot; sets each topic&#x27;s count with -/+ buttons, and the counts always add up to the session length; changing topics or length goes back to Auto.
+  - Filters inside the ticked topics, each with a count: &quot;Only what I&#x27;ve missed&quot;, &quot;Only starred&quot;, &quot;Last pass only&quot;, &quot;Only never practiced&quot;. Several ticked drill TOGETHER as one set by default, with a switch to &quot;Only the overlap&quot;.
+  - Session length: 5, 10, 20, 50, Endless, or a custom number from 5 to 500. Under it, one sentence saying exactly what this session will contain. No timed plans.
+  - EXAM MODE switch (&quot;After each question&quot; / &quot;Exam mode: all at the end&quot;): 10-50 questions only (5 and Endless off, custom limited to 10-50), no open recall. It looks like a Canvas quiz: every question on one page that I scroll through, answer in any order and change until I tap &quot;Submit exam&quot;, with numbered jump boxes that fill in as I answer. Options have the same cross-out button as in a normal session. Submitting with questions left shows which ones and asks again (&quot;Submit anyway&quot;); unanswered ones are not graded. No right/wrong, score or explanation until I submit, then the results with &quot;Review every answer&quot; (in question order) first.
+  - Think first switch, then &quot;Start drilling&quot; / &quot;Start exam&quot; with a line of totals: questions, solid, right once, shaky, not answered yet.
+- Your history: my last session and &quot;See all sessions&quot;.
+- The past-exam explanation lives in the Read me, not on a card.
+
+Every screen except the main one has a &quot;Main screen&quot; button in the header; a session in progress is saved, so the main screen offers &quot;Resume where I left off&quot;.
+
+During a question:
+- &quot;Think first&quot; (on by default): each question appears WITHOUT its choices and a 10-15 s countdown runs, so I have to recall the answer before I can recognise it. 10 s for true/false and short questions, 15 s for longer ones; typed questions never wait. A &quot;Timer: on/off&quot; button on every question too. When the countdown ends, the question card stays still and only the choices come in.
+- One question at a time. The topic is never shown on the question; the verdict line names it after I answer.
+- LAYER CHAINS IN THE DRILL (not a separate mode, no card on the main screen): a chain is ONE question that changes format as I learn it, mixed in with the normal questions. Progress is kept per link (1&gt;2, 2&gt;3, 3&gt;4); the chain is solid when every link is right twice in a row, and a missed link drops back to an easier format. Weak link: STEP CHAIN (layer 1 is shown; I pick layer 2, then 3, then 4, four options each, each step marked before the next opens) or put the 4 layers in order. Okay link: the whole chain as one sentence with 4 dropdowns, a word-bank blank on the weakest link, or true/false on one link (True always on top, about half true). Strong link: reverse multiple choice (from the effect back to the drug), BROKEN LINK (the chain with one layer swapped for a look-alike; pick the wrong layer), select-all, or a table matching sibling drugs to their effects. Exam mode uses only the strong formats; the pre-test uses the dropdown sentence. No typing and no open recall. After any chain question, and after a miss on any normal question tagged to a chain, show that chain&#x27;s 4-row card with the broken layer marked &quot;broke here&quot;. My misses adds &quot;By layer&quot;: the share of my misses on each layer.
+- CROSS-OUT (every mode: drill, pre-test, last pass, My misses, exam mode): every multiple-choice and select-all option has a small cross-out button (Shift+number on a keyboard) that strikes the option through, like the strikeout tool on the real exam. A crossed-out option cannot be picked until I un-cross it (tap it or its button again), and crossing out a picked option un-picks it. True/false has none. There is ONE &quot;Check&quot; button (Enter); keys 1-6 pick options. No Sure / Unsure / Guess buttons anywhere. The verdict says &quot;Correct&quot;, &quot;Partly correct: X of Y&quot; or &quot;Not quite&quot;, and adds &quot;you crossed out a right answer&quot; when I did. After checking, and on the review screens, each option I crossed out is tagged (&quot;crossed out&quot;, or &quot;correct - you crossed it out&quot;). Then my wrong pick&#x27;s explanation, the right answer and the key idea. Then one &quot;Next&quot; button.
+- After a miss, the concept card sits under the explanation in a closed &quot;Review the concept&quot; label that opens only when I tap it.
+- MY NOTE: after a miss I can write one line in my own words (&quot;loop = lose K+&quot;). It is saved with the question, syncs, and shows every time I answer that question again. Never before I answer. Enter inside the note is a new line, never Next.
+- A Star button on every question, right or wrong (keyboard S).
+- &quot;Check my answers so far&quot; at any point: every answered question with my pick, the right answer and both explanations.
+- A small &quot;Last pass&quot; tag on questions from the last-pass set, and a &quot;Fix: same idea&quot; chip on same-concept follow-ups.
+- A &quot;Submit session&quot; button on every question, before or after checking it. It opens a warning screen first: how many I answered, that the unanswered ones will not be graded or count toward my progress, and that this cannot be undone, with &quot;Keep going&quot; and &quot;Submit now&quot;. No going back or forward between questions.
+
+Answer positions (I check these, so get them right):
+- The correct answer is never in the same letter as on the previous question, and over many questions every letter is used about equally.
+- When a question comes back, its options are in a new order and the answer is in a new spot.
+- Matching tables and multi-blank sentences never have every answer in the same dropdown position.
+- True/false always shows True on top and False below. Never 3 identical true/false answers in a row.
+
+Status, blind spots and spacing:
+- Each question&#x27;s status: not yet answered / shaky / right once / solid.
+- Solid = the FULL question right the last two times I saw it (three times for a written true/false statement). Spacing: due 1 day later after one right, 3 days after two, 7 days after three or more.
+- BLIND SPOT = I crossed out a right answer (always a miss, because a crossed-out option cannot be picked). It is tagged on the question and counted on the My misses card. Blind spots come first in &quot;Re-learn my misses&quot; and in &quot;Do this next&quot;, ahead of ordinary misses, because ruling out the right answer shows I truly did not know it.
+- Matching tables keep progress row by row: a full table updates every row and a single-row question updates its row. A table is solid when every row is right twice running, and shaky while any row&#x27;s latest answer was wrong. Single-row questions pick the weakest row first. Select-all stays all-or-nothing for progress.
+- High-ROI questions (starred, last pass, or a high-ROI topic) come back at 0.6x the gaps. Every gap is capped at half the days left to the exam, so everything comes back at least once before it.
+- A missed question is ready after 18 hours, or after enough other answers, where n is the number of questions in the topics I picked: missed once, about 25% of n (10 to 60); missed 2 or more times in a row (&quot;consistently missed&quot;), about 10% of n (6 to 25).
+- Keep a saved count of every answer I give, across all sessions and topics, even after I close the page.
+
+Repeats:
+- In a limited session (5 to 500), every question is asked exactly once.
+- Nothing from my previous session comes back while anything else can fill the new one, whether that session was one topic or all of them, with no exception for high-ROI questions or misses; My misses and the spaced check handle those. This covers mixed sessions, filtered sessions, the last pass and same-concept follow-ups. If a topic runs out, last session&#x27;s questions are used last. A session started and left empty doesn&#x27;t reset this, and a Fix session or one under 5 answers extends it.
+- What a limited session contains (inside each topic of Today&#x27;s mix): up to a quarter ready misses (consistently missed first), up to a fifth right answers that are due (high ROI and core first), then questions I have never answered, then more ready ones. Only if the topics run out, use questions that aren&#x27;t due yet, closest to due first, and say so on the setup screen in a few words.
+- Endless: only ready questions, weighted toward misses, and high ROI 1.5 times as likely.
+- In every mode, avoid the same format or the same topic several times in a row.
+
+My misses (no separate Learn tab):
+- After a miss: the concept card under the explanation (closed until tapped), and 3-6 questions later a DIFFERENT question on the same concept (no more than a third of the session). The missed question itself comes back next session; it is &quot;fixed&quot; once both are right.
+- Save every wrong pick (with its misconception label when one exists).
+- Mix-ups: every wrong pick that is a short label (and every wrong matching row) is saved as picked -&gt; right. The My misses screen lists &quot;Your mix-ups&quot; plus mix-up misconception labels, each with &quot;Drill this&quot; = every question offering both choices (or carrying that label), shakiest first, max 10.
+- Spaced check (the daily miss review): every miss comes back 1, 3 and 7 days later as a different question on the same idea (no re-teach card, originals avoided, never a question I am currently missing). Right = next step, wrong = back to day 1, 3 steps = learned. Max 15 a day. They run at the start of Re-learn my misses.
+- The My misses screen: a one-line takeaway (my miss rate and anything clearly worse than average), &quot;Re-learn all N&quot;, my mix-ups, the mistakes I keep making, my shaky questions grouped by concept with &quot;Fix this&quot; (re-teach, then a different question), and &quot;Detailed miss rates&quot; by kind of question, topic, format and source, folded away.
+
+Progress and results:
+- My sessions: every finished session saves one record (its own key per session, so iPad and laptop sessions merge; &quot;Reset all progress&quot; keeps them): day and time, length, mode (Drill, Exam mode, Pre-test, Last pass, Missed only, My misses, Spaced check, Mix-up drill, Down to two), score, per-topic score, cross-out counts, missed question ids and, for exam mode, answer changes. The full screen shows a score trend against a 90% goal line, the exam-mode average, Time by day (session start to finish, so breaks count), and each session expandable with its misses and where each stands now.
+- Results screen:
+    - score and percent
+    - a message by score: 90+ &quot;Exam-ready&quot;, 80-89 &quot;Strong&quot;, 70-79 &quot;Almost there&quot;, 60-69 &quot;Shaky&quot;, under 60 &quot;Needs work&quot;, each with one concrete next step
+    - a &quot;Do this next&quot; card on top whenever the session had misses (blind spots first): re-teach each idea, then a DIFFERENT question on the same idea, never that session&#x27;s questions (falls back to the closest unseen question in the same topic when the concept has no other question)
+    - CROSS-OUTS (any session where I crossed something out): &quot;N wrong options ruled out, N right answers crossed out&quot;, plus the share of all my cross-outs that were right once there is more than one session.
+    - ANSWER CHANGES (exam mode): the answer I had when I first moved on from a question is my first answer; if I go back and change it, the results show how many changes, which questions, and how many went wrong -&gt; right, right -&gt; wrong and wrong -&gt; wrong, plus my running total over every exam. With 5 or more changes, one line says whether my first answer is usually right or my changes usually help.
+    - my weakest topic this session (if I answered 3+ in it and got under 80%), a note if the session had fewer than 10 questions, a status bar for these topics (or the last pass) with one line explaining that one session can only make a question &quot;right once&quot;, per-topic bars, and buttons: Drill again, Check my answers, Fix my misses, Reset all progress (the header&#x27;s &quot;Main screen&quot; replaces Change topics). The score is always rounded to one decimal (15.3 / 20, never 15.333...), with a one-line &quot;Includes partial credit on select-all.&quot; when it is fractional; the verdict line stays one short sentence.
+- Save everything in the browser (localStorage, under a key unique to this exam) AND, when the page runs as a claude.ai artifact, sync it to my account (declare the db + user capabilities; one private document per exam under data/users/&lt;my id&gt;/), so my phone, tablet and laptop share the same progress, stars, notes and misses. When a device first connects, merge: per question the most recently answered record wins, stars go by when they were toggled. The session in progress syncs too, so if the page reloads or loses its local storage (iPad, an update to the page) I can resume it on any device. Resuming brings back the same question, the same option order and my picks. &quot;Reset all progress&quot; asks for a second tap on the page itself (no pop-up dialogs) and keeps my stars. Erasing on one device erases on the others too, so old answers can&#x27;t sync back.
+- It must feel instant on my iPad, inside the claude.ai artifact frame: taps never wait for a double-tap-zoom check (touch-action: manipulation); hover colors only on devices with a mouse (an iPad keeps hover stuck on the last thing tapped), plus a pressed color under the finger. Check never jumps the page to the bottom: the verdict&#x27;s top lands just under the header, and every new question opens at the top. Picking or changing an option saves on the device only; my account gets the session on Check, Next and when I leave the page, and the saved session log keeps only what the drill can&#x27;t look up again (no stem, rationale or option text), so each sync stays small. The page skips its own sync coming back to it.
+
+Look and motion:
+- Clean white page with black text, a serif for headings and a plain sans for everything else. Green for right, red for wrong, no other decoration. Must work on a phone with no sideways scrolling.
+- Small, quick animation that never slows a tap: new screens and cards rise in with ease-out, answer choices come in 30 ms apart, buttons shrink to 0.97 when pressed, the check mark fades in with a slight scale, the explanation wipes in from the top, a right answer gets one green pulse, nothing bounces or shakes, and progress bars ease. All of it turns off when the device asks for reduced motion.
+
+<strong>=== QUESTION DISPLAY, TYPING AND SCORING (moved from the prompt&#x27;s question rules 2026-11-17) ===</strong>
+- Typing, tier 1, dosage calculations (strict clinical scoring): I type the number, with no choices to work backward from. Accept 1.5, 1 1/2 and 3/2; tell me if I leave off a leading zero (0.5, not .5) or add a trailing zero (2, not 2.0). Typing one of the classic wrong numbers shows why it is wrong.
+- Typing, tier 2, drug-name recall (forgiving scoring): only in the separate Speed round (see below), never in the Question Bank, because my real exams are not typed. Every other Question Bank question uses the formats in DRILL PROMPT.txt rule 2.
+- Every dosage question has a basic calculator (+ - x / . = C, delete) because my exam has one. Its icon sits in the top-right corner of the question card, beside Star, never inside the answer box, and the calculator drops down cleanly when tapped (normal and exam mode). It must never reveal or help with the answer: it does not read the question, never fills the answer box, has no &quot;use result&quot; button and does no unit conversion. Enter inside it means &quot;=&quot;, never Check.
+- After every check, right or wrong, show a short &quot;Why not:&quot; line under EACH wrong option of a multiple-choice or select-all question, so I learn why every distractor fails even when I got it right. Then the key idea. For select-all, also list the right ones I left out.
+- Partial credit, like NCLEX: select-all scores +1 per right box and -1 per wrong box, never below 0, out of the number of right answers (&quot;Partly correct: 3 of 4&quot;, amber). Matching tables score rows matched right out of all rows. Both count as a fraction in the session score, and anything short of 100% still counts as a miss for progress and spacing, so it comes back.
+- Drug-name case (generic lowercase, trade capitalized): the builders apply it to the finished drill and guide text through drugcase.py; add any new generic to its GENERICS list.
+
+<strong>=== NGN QUESTIONS ON THE PAGE (built into the engine 2026-11-17) ===</strong>
+- How often: about 1 in 10. A limited session of 10+ (no &quot;Only...&quot; filter, not a Fix session) gets floor(length/10) NGN items when any are ready, taken from the ticked topics and the topics already studied, never from the previous session (ngnTopUp). NGN items stay out of exam mode and the pre-test, because the course exams do not use them.
+- Exhibit tabs (Nurse&#x27;s notes, Vital signs, Lab results, Orders / MAR) sit above the question; on a phone they scroll sideways inside their own strip, never the page. Entries keep their time stamps.
+- Unfolding case: one question card, parts asked one at a time like the step chain (&quot;Part 2 of 6&quot;); each Check locks that part (marked right or wrong with its answer and &quot;Why not&quot;) and opens the next; new exhibit entries are marked &quot;new&quot; and their tab opens first. Parts are 4-option single answer. Scored per part (&quot;5 of 6 parts&quot;), one item for repeats and spacing; anything short of full marks is a miss.
+- Matrix / grid: a table, one row per finding or action, a radio button per column. After Check the right cell turns green, a wrong pick red, a missed right cell amber.
+- Bow-tie: the diagram on top (2 slots left, the condition in the middle, 2 slots right) and three choice columns under it with their own labels (the right one can be &quot;Parameters to monitor&quot; or &quot;Questions to ask&quot;). Tapping a choice places it; a column at its limit drops its oldest pick; a placed answer taps back to empty. 1 point per box (5), no minus. Every wrong choice gets its &quot;Why not&quot; line.
+- Highlight: the passage with tappable phrases (dashed underline); tapped ones turn yellow; after Check right picks green, wrong picks red, missed ones outlined, then &quot;Findings to highlight&quot; and a &quot;Why not&quot; line for each phrase that should not be highlighted. +/- scoring.
+- No cross-out on matrix cells, bow-tie or highlight; cross-out works on case-part options.
+
+<strong>=== IMAGES AND 4 OPTIONS (2026-11-17) ===</strong>
+- Multiple choice shows exactly 4 options. A question written with more wrong options shows 3 of them each time: the ones he fell for before first, then ones with a misconception label, then at random (keep3). Step chains and reverse chain questions also show 4.
+- Pictures: {img:path} anywhere in a question, option, explanation or exhibit embeds the file (path relative to the Drill Engine folder; a warning over 600 KB). whiteout.py covers a slide&#x27;s labels with lettered white boxes for label-the-diagram questions; a simple diagram can be inline SVG in the question. Pictures only from his files or drawn from them; never a slide with yellow highlighter.
+
+<strong>=== THE ENGINE (Claude Code) ===</strong>
+Build it once as a reusable engine, so a new exam only needs new content files:
+- drill-template.html holds all the behaviour above. build-drill.py reads a config, merges the content, validates it and writes the finished drill.
+- The study guide builder lives in the same engine (build-guide.py + guide-shell.html). build-exam.py builds the guide and then the drill from one config, with the shared Read me (readme-study-system.html) in both. The config&#x27;s &quot;guide&quot; lists the guide&#x27;s part files, output, URL and a guide-links-&lt;exam&gt;.py (LINKS = {concept id: &quot;guide section ids&quot;}); the builder refuses a card fact its linked sections don&#x27;t contain.
+- Per exam: config-&lt;exam&gt;.json plus content files: items-&lt;exam&gt;.py, explanations-&lt;exam&gt;.py, last-pass-&lt;exam&gt;.py, concepts-&lt;exam&gt;.py, misconceptions-&lt;exam&gt;.py, proof-&lt;exam&gt;.py, and when needed row-stems-&lt;exam&gt;.py, numeric-&lt;exam&gt;.py, rationales-&lt;exam&gt;.py, forecast-&lt;exam&gt;.py and retire-&lt;exam&gt;.py. Every new drill gets concepts and misconceptions files.
+- A question is a tuple: (topic, type, question, options, correct, why). Types: mc, sata, cloze, fill, order, tf, blanks. An optional Quizlet deck (front TAB back) becomes term questions with look-alike wrong options (shared root or suffix, never random other cards).
+- Content file formats (every key is the exact question text):
+    EXPLAIN = {question: {wrong option: &quot;why it is wrong&quot;}}
+    LAST_PASS = list of questions
+    CONCEPTS = list of {&quot;id&quot;, &quot;unit&quot;, &quot;title&quot;, &quot;points&quot;: short html lines, &quot;source&quot;, &quot;items&quot;: questions}  (a question belongs to at most one concept)
+    MISC = {question: {wrong option: &quot;short misconception label&quot;}}
+    ROW_STEMS = {matching-table question: {row prompt: &quot;one-section exam question for that row&quot;}}
+    NUMERIC = {question: {&quot;answer&quot;: 2, &quot;unit&quot;: &quot;mL&quot;, &quot;accept&quot;: {&quot;2.0&quot;: &quot;Right.&quot;}, &quot;near&quot;: {&quot;0.5&quot;: &quot;why this classic wrong number is wrong&quot;}}}  (turns a keyed mc/cloze dosage question into a typed one; the answer must equal the keyed option)
+    WHY = {question: &quot;full repaired rationale&quot;}  (replaces a question&#x27;s &quot;why&quot;, e.g. one cut off in the source)
+    TIERS = {concept id: {&quot;likely&quot;: 1-3, &quot;core&quot;: true/false, &quot;why&quot;: &quot;...&quot;}}  (forecast file, covering every concept; with tiers, high-ROI means last-pass questions in likely-1 concepts)
+    TRADE = {generic: &quot;Trade&quot;}  (trade-name table: generic (Trade) in explanations, and the Speed round&#x27;s pairs)
+    PROOF = {question: &quot;the exact line from my materials that proves the keyed answer (source)&quot;}  (every question Claude WROTE needs one; see written_items)
+    RETIRE = list of questions  (taken out at my request: a retired question keeps its slot, because ids follow file order and progress is keyed to them, but is never asked; never delete an item)
+- Config fields: title, eyebrow (small line above the title), storage_key (unique per exam), units, out, url, deck, items_module (a list; add new files at the END), explanations, item_overrides, deck_overrides, row_stems, numeric, rationales, concepts, misconceptions, high_roi_units, last_pass, last_pass_tags (text found in a question&#x27;s explanation, e.g. &quot;(SI tutor deck)&quot;), last_pass_note, exam_date, pretest_counts, forecast, trade_names, retire, side_units + side_note + side_exam + side_priority (past-exam topics), space_days, daily_cap, guide, proof, written_items (the items files Claude wrote: every question in them needs a PROOF entry, or the build stops), rule_exempt. Every content field takes a list of .py files.
+- build-carry.py + config-carry.json build the long-term review drill; carry-set.json is append-only. miss-list.py writes an exam&#x27;s miss list from a progress export.
+- The builder refuses to build, with a clear message, when an answer index is out of range, a topic does not exist, or an override, explanation, concept, misconception, row stem, numeric, rationale, last-pass or retire entry matches no question or more than one, when an explanation is attached to a correct option, when a numeric answer does not equal the keyed option, and when a question in a written_items file has no PROOF line. It also runs every finished question through a question-rules check (qrules.py) and stops on: source wording in a stem, a &quot;From:&quot; line, a wrong option with no &quot;Why not&quot; line, &quot;all/none of the above&quot;, a sequence asked as select-all with every option right, and a stem asking for a trade name; it adds &quot;Select all that apply.&quot; to any select-all stem missing it, and warns (for review by hand, since copied questions keep their options) on a right answer that stands far out in length, a topic where the right answer is the longest option in over 35% (or under 10%) of multiple choice, a drug-class label in an option, multiple choice under 4 options, a typed dosage stem that does not state the rounding rule, and near-duplicate stems. It prints the counts, including &quot;explained N of N wrong options&quot;, concepts and questions covered, &quot;answer proof N of N written questions&quot;, and &quot;last pass N questions&quot;.
+- NGN items in an items file (7th tuple field = extras: ex exhibit tabs, x why-not lines, L bow-tie labels; formats in build-drill.validate_ngn):
+    (&quot;PH3&quot;, &quot;grid&quot;, stem, [[rows 3-6], [columns 2-4]], [column per row], why, {&quot;ex&quot;: [[tab, html]]})
+    (&quot;PH3&quot;, &quot;bowtie&quot;, stem, [[left 5], [middle 4], [right 5]], [[2 left], [1 middle], [2 right]], why, {&quot;L&quot;: [3 labels], &quot;x&quot;: {...}})
+    (&quot;PH3&quot;, &quot;highlight&quot;, stem, &quot;passage with [[phrases]]&quot;, [right phrases], why, {&quot;x&quot;: {wrong phrase: why}})
+    (&quot;PH3&quot;, &quot;case&quot;, intro, [{&quot;s&quot;: step, &quot;q&quot;, &quot;o&quot;: [4], &quot;c&quot;: i, &quot;x&quot;: {...}, &quot;ex&quot;: [[tab, html]]}, ...], [], why, {&quot;ex&quot;: [[tab, html]]})
+  Carry-Forward reads them from config &quot;ngn_items&quot; (+ &quot;ngn_proof&quot;), appended after the chains. Example: items-ngn-carry.py.
+- The page has no doctype (quirks mode; adding one is untested on the iPad, so leave it until tested), so class names ignore case: never give an element a class that differs from an existing one only by case (a class &quot;Weak&quot; picks up the .weak box style); use a data attribute instead.
+- After any engine change: run drill-selftest.js in a served localhost copy of a built drill, node drill-scoring-test.js on the built drill, and python audit-built.py on the config. Then update DRILL PROMPT.txt (question rules) or this spec (behaviour), the engine README, the drill-engine skill and the second brain in the same change, so no older rule contradicts the new one.</pre>
+  </section>
+
+  <section>
+    <h2>Short version, for the free Claude plan</h2>
+    <p class="lead" style="font-size:15.5px">Same question rules, one small drill per chat: 15 questions on one topic, then say &ldquo;more&rdquo;. Paste your notes for that topic with it.</p>
+  </section>
+  <section class="promptbox" aria-label="The short prompt">
+    <div class="bar">
+      <span class="meta">35 lines &middot; plain text</span>
+      <button class="btn" id="copyf" type="button">Copy short prompt</button>
+    </div>
+    <pre id="promptf">Build me a recall drill as one HTML artifact for: <mark>[course, exam, topic]</mark>.
+NGN questions (Next Generation NCLEX): <mark>[yes / no]</mark>
+Keep it small: 15 questions. I will say &quot;more&quot; for the next 15.
+
+Use ONLY the material I paste or attach. If nothing is attached, ask me for it and wait. Never fill gaps from general knowledge. Every answer must be provable from a line in my material: quote that line at the end of the key idea. If my material only supports fewer than 15 good questions, make fewer and tell me which topics were too thin.
+
+QUESTIONS
+- NCLEX style: a short client scenario, then what the nurse should do or decide (first action, priority, needs further teaching).
+- The format fits the content: one fact = multiple choice with exactly 4 options (like NCLEX), several right things = select all that apply, a sequence = put in order.
+- Pictures when they help: one from my material, a slide with its labels whited out and lettered (I name the letters), or a very basic diagram you draw from my material. Every question must be answerable from what the page shows.
+- Every wrong option is a distractor: true about something else, or the right idea with one detail changed (the sibling drug, the opposite condition, the right action at the wrong time). No joke options. Options are similar in length; the right one can be the longest, but only about 1 in 4 times, never most of the time. No &quot;all of the above&quot; or &quot;none of the above&quot;.
+- &quot;Which client first&quot;: all clients realistic, only one with an acute or unexpected finding. Delegation: wrong options test RN / LPN / UAP scope.
+- Never mention the source in a question (&quot;in the study guide&quot;, &quot;from class&quot;); ask about the content itself. Select all that apply always says &quot;Select all that apply.&quot; A sequence is a put-in-order question, never select-all. Generic drug names lowercase, trade names capitalized, and only trade names that are in my material. A dosage question says how to round.
+- Spread the right answer evenly across the letters.
+- Blind check: after writing each question, answer it again from the stem and options alone without looking at your key. If you get a different answer, or two options could both be defended, rewrite it or drop it.
+
+NGN (only if I said yes above)
+- A few per set, not more: in each set of 15, one unfolding case study and one or two other NGN items.
+- Case study: one client, 3-6 parts in clinical judgment order (recognize cues, analyze cues, prioritize hypotheses, generate solutions, take action, evaluate outcomes), each part 4-option multiple choice, answered and locked before the next. Show the client&#x27;s data in tabs (Nurse&#x27;s notes, Vital signs, Labs, Orders) with times (&quot;0800 ... 1000 ...&quot;), adding new data marked &quot;new&quot; as the case goes on.
+- Use the NGN types where they fit: matrix (a table, each row marked &quot;Indicated / Not indicated&quot; or similar), bow-tie (a diagram: 2 actions of 5 on the left, 1 condition of 4 in the middle, 2 things to monitor of 5 on the right; tap to place), highlight (I tap the findings in the notes that need follow-up), drop-downs in a sentence, select-N, and trend questions about change over time.
+- Score like the real NGN: +1 per right pick and -1 per wrong pick (never below 0) for select-all, grids and highlight; 1 point per row, drop-down and bow-tie box. Show &quot;X of Y points&quot;.
+
+THE PAGE
+- White page, black text, works on a phone. One question at a time, no back button.
+- Each option has a small X button that crosses it out (strikethrough). A crossed-out option cannot be picked until I un-cross it.
+- One Check button. After I check, right or wrong: a &quot;Why not:&quot; line under every wrong option, then &quot;The key idea&quot; (2-3 sentences on WHY, from my material).
+- If I crossed out a right answer, say so and mark the question a blind spot.
+- A missed question comes back later in the same session.
+- End screen: my score, my blind spots first, then my other misses, and a &quot;Redo my misses&quot; button.
+- Keep progress in memory only (no localStorage).
+- End screen also has a &quot;Copy my misses&quot; button: it copies each missed question with its right answer as plain text, so I can paste it into my next chat and get those questions again.
+- When I say &quot;more&quot;: add 15 NEW questions to the same page (no repeats), and put my pasted misses back in first.
+
+BEFORE YOU FINISH, CHECK
+Every wrong option has a &quot;Why not&quot; line, every answer has its quoted line, there are no duplicate questions, and the answer is not always the same letter. Then tell me in one short line: questions made, how many you rewrote or dropped in the blind check, and how many right answers sit on each letter (count the real questions; never guess a number). With NGN: the case covers all six steps in order.</pre>
+  </section>
+
+  <section class="note">
+    <h2>If your drill files ever break</h2>
+    <ul>
+      <li>Every drill you published is its own copy, so the links keep working even if the folder on your computer is damaged.</li>
+      <li>The Drill Engine folder is in OneDrive: right-click a file, then <b>Version history</b>, to restore an earlier copy.</li>
+      <li>The prompts are also saved in that folder: <code>DRILL PROMPT.txt</code>, <code>DRILL BEHAVIOUR SPEC.txt</code> and <code>DRILL PROMPT - free Claude.txt</code>.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+  function wire(btnId,preId){
+    var btn=document.getElementById(btnId), pre=document.getElementById(preId), label=btn.textContent;
+    function selectIt(){ var r=document.createRange(); r.selectNodeContents(pre); var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+    function done(msg){ btn.textContent=msg; btn.classList.add('done'); setTimeout(function(){ btn.textContent=label; btn.classList.remove('done'); },2200); }
+    btn.addEventListener('click',function(){
+      var text=pre.innerText;
+      try{
+        navigator.clipboard.writeText(text).then(function(){ done('Copied'); },function(){ selectIt(); done('Selected: press Ctrl+C'); });
+      }catch(e){ selectIt(); done('Selected: press Ctrl+C'); }
+    });
+  }
+  wire('copy','prompt'); wire('copyn','promptn'); wire('copys','prompts'); wire('copyf','promptf');
+})();
+</script>
