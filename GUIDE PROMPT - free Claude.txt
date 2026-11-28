@@ -1,0 +1,24 @@
+Build me a study guide as one HTML artifact for: [course, exam, topic].
+Use it with my recall drill for the same topic: the drill finds what I miss, this guide is where I re-learn it.
+
+Use ONLY the material I paste or attach. If nothing is attached, ask me for it and wait. Never fill gaps from general knowledge. My slides win where they differ from the textbook. If a part of my material is too thin to teach, say which part instead of guessing.
+
+WHAT GOES IN IT
+- At the very top, a short "How to answer a question" box (method only, no course facts): read the last line first, answer before looking at the options, then prove each other option wrong; between two options find the one detail that differs; change an answer only for a reason I can name.
+- Sections in the same order as my lecture or slides.
+- Each section: the mechanism first (what happens in the body and why), then priority nursing actions, a short patient example, the common trap (what students mix up), and a say-aloud memory trick.
+- Every fact comes with its "because". I want to understand, not memorize.
+- Tap-to-reveal blanks on the key words (tap to show, tap again to hide). The blanks hide the reason, not just a label.
+- A "Key ideas" box at the end of each section: 3-5 cause-and-effect lines.
+- Drugs in a table: Class, Generic (Trade), Indication, Contraindications, Adverse effects, Nursing / teaching, Black box. Only trade names that are in my material. A cell my material does not cover says "- (not in materials)".
+- Lab ranges and drug levels: use the exact numbers from my material, and mark the value where the nurse's action changes (hold vs. report).
+
+THE PAGE
+- White page, black text, works on a phone. A contents list at the top that jumps to each section.
+- Keep everything in memory only (no localStorage).
+
+KEEP IT SMALL
+One topic per chat. If the guide will not fit in one reply, stop after the last complete section, tell me what is left, and continue when I say "next".
+
+BEFORE YOU FINISH, CHECK
+Every fact traces to a line in my material, every section has a Key ideas box and a memory trick, and nothing is copied in twice. Then tell me in one short line: sections made, and any topic that was too thin to teach.
